@@ -373,7 +373,7 @@
   </div>
 
   <!-- HERO VIDEO (to switch back to the photo slideshow: set HERO_VIDEO = false in the script below) -->
-  <video id="hero-video" src="hero.mp4?v=2#t=0.001" muted autoplay loop playsinline preload="auto" fetchpriority="high" disablepictureinpicture aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;top:-4%;width:100%;height:104%;object-fit:cover;object-position:center;opacity:0;transition:opacity .4s ease;"></video>
+  <video id="hero-video" src="hero.mp4?v=2" muted autoplay loop playsinline preload="auto" fetchpriority="high" disablepictureinpicture aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;top:-4%;width:100%;height:104%;object-fit:cover;object-position:center;opacity:0;transition:opacity .4s ease;"></video>
 
   <!-- Dark gradient for text legibility -->
   <div class="ss-shade" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,7,4,.48) 0%,rgba(10,7,4,.08) 45%,transparent 100%);pointer-events:none;"></div>
@@ -384,7 +384,7 @@
     <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,86px);font-weight:400;line-height:1.02;color:white;letter-spacing:-.015em;margin-bottom:14px;" id="tr-hero-h1" data-tr="tr-hero-h1">Restoring Right Relationship</h1>
     <p style="font-size:clamp(11px,1.1vw,14px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:18px;">Reconnection · Reverence · Remembering</p>
     <p id="tr-hero-maori" data-tr="tr-hero-maori" style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.1vw,44px);font-weight:300;font-style:italic;color:#fff;margin-bottom:14px;white-space:nowrap;">Te Kotahitanga o te Tangata me te Hōiho</p>
-    <p style="font-size:clamp(14px,1.4vw,17px);font-weight:300;color:#fff;line-height:1.7;max-width:560px;margin-bottom:34px;text-wrap:pretty;" id="tr-hero-sub" data-tr="tr-hero-sub">The unity of the person and the horse</p>
+    <p style="font-size:clamp(17px,1.9vw,24px);font-weight:300;color:#fff;line-height:1.5;max-width:640px;margin-bottom:34px;text-wrap:pretty;" id="tr-hero-sub" data-tr="tr-hero-sub">The unity of the person and the horse</p>
     <div class="hero-btns" style="display:flex;gap:14px;flex-wrap:wrap;">
       <a href="about.html" style="display:inline-flex;align-items:center;padding:15px 40px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;backdrop-filter:blur(8px);" id="tr-btn-learn" data-tr="tr-btn-learn">Our Kaupapa</a>
       <a href="mission.html" style="display:inline-flex;align-items:center;padding:15px 40px;background:#C4824A;border:1px solid #C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;" id="tr-btn-support" data-tr="tr-btn-support">Tautoko / Support</a>
@@ -919,7 +919,10 @@ class Component extends DCLogic {
       const show = () => { v.style.opacity = '1'; };
       v.addEventListener('loadeddata', show, { once: true });
       if (v.readyState >= 2) show();
-      // soft dip at the loop point, then restart
+      // force looping (some browsers ignore the loop attribute)
+      v.loop = true;
+      v.addEventListener('ended', () => { v.currentTime = 0; kick(); });
+      setInterval(() => { if (v.ended || (v.paused && document.visibilityState === 'visible' && v.getBoundingClientRect().bottom > 0)) { if (v.ended) v.currentTime = 0; kick(); } }, 1500);
       const p = v.play(); if (p && p.catch) p.catch(() => {});
       // pause when scrolled out of view (saves battery), resume on return
       if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {

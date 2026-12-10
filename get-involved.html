@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="./support.js"></script>
 <style id="mm-reo-css">.mm-reo{display:block;width:100%;flex-basis:100%;font-family:'Manrope',sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#B07845;margin:4px 0 0;line-height:1.2;order:2;white-space:nowrap;font-style:normal}.mm summary,.mm>a{display:inline-flex!important;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px!important;row-gap:0!important;line-height:1.1!important}.mm{gap:34px!important}.mm details[open]{margin-bottom:6px}</style>
 <style id="menu-all">@media(min-width:769px){
@@ -253,7 +255,7 @@
     <a href="index.html#contact-section" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Contact</a>
   </div>
   <div style="display:flex;align-items:center;gap:14px;">
-    <a href="index.html" id="tr-nav-lang" onclick="try{localStorage.setItem('hearts-lang','mi')}catch(e){}" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
+    <a href="index.html?lang=mi" id="tr-nav-lang" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
     <a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Koha ♥</a>
     <button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:row;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px;"><span class="nb-lines" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="bl" style="display:block;width:26px;height:1px;background:#7A7060;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:#7A7060;transition:all .3s;"></span></span><span class="nb-label" style="display:none;">Menu</span></button>
   </div>
@@ -490,7 +492,7 @@
       <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;">Healing is deeply personal, and no two journeys are the same. Alongside lived experience, a growing body of international research is exploring the potential of equine-assisted approaches to support emotional wellbeing, trauma recovery, self-awareness, resilience, and personal growth.</p>
       <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;margin-bottom:0;">At H.E.A.R.T.S., we draw inspiration from a range of disciplines, bodies of knowledge, and ways of understanding human experience. The following resources offer insight into some of the approaches that inform and complement our work.</p>
     </div>
-    <div data-reveal><p style="font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#F4C79A;margin-bottom:24px;">Approaches &amp; Influences</p></div>
+    <div data-reveal><p style="font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#F4C79A;margin-bottom:24px;">Approaches, Knowledge &amp; Influences</p></div>
     <div class="tc" style="display:flex;gap:3px;margin-bottom:56px;">
       <div data-reveal style="flex:1;background:#4A6B85;padding:48px 44px;border-left:3px solid #C4824A;">
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:white;margin-bottom:16px;">Gestalt Equine Institute of the Rockies</h3>
@@ -501,6 +503,12 @@
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:white;margin-bottom:16px;">Somatic Experiencing® (SE)</h3>
         <p style="font-size:14px;line-height:1.78;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:20px;">Developed by Dr Peter A. Levine, Somatic Experiencing® is a body-oriented approach to working with trauma and chronic stress. It brings attention to bodily sensations, nervous system responses, and the body's capacity to move towards greater regulation and resilience. Research into its effectiveness is developing, with promising but still preliminary findings.</p>
         <a href="https://share.google/c0W7tNjEbrIXcltoq" target="_blank" rel="noopener" style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#F4C79A;">Read More →</a>
+      </div>
+      <div data-reveal data-d="2" style="flex:1;background:#4A6B85;padding:48px 44px;border-left:3px solid #C4824A;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:white;margin-bottom:8px;">The Woven Universe</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:#F4C79A;line-height:1.4;margin-bottom:16px;">A Māori understanding of interconnectedness</p>
+        <p style="font-size:14px;line-height:1.78;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:16px;">The Woven Universe, drawing on the writings of Rev. Māori Marsden, offers a profound understanding of the interconnected nature of existence. It invites us to recognise that nothing exists in isolation - people, whenua, te taiao, whakapapa, our ancestors, and the living world are all part of an intricate web of relationships connecting the seen and unseen dimensions of existence.</p>
+        <p style="font-size:14px;line-height:1.78;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:20px;">This understanding resonates deeply with the H.E.A.R.T.S. philosophy: wellbeing is not simply an individual experience, but is shaped by our relationships, our sense of belonging, and our connection to the world around us.</p>
       </div>
     </div>
     <div data-reveal style="background:#4A6B85;padding:48px 56px;margin-bottom:56px;">
@@ -524,7 +532,7 @@
     <div data-reveal style="max-width:760px;">
       <p style="font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#F4C79A;margin-bottom:24px;">The H.E.A.R.T.S. Perspective</p>
       <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;">At H.E.A.R.T.S., we recognise that knowledge comes through many pathways. Our approach brings together trauma-informed practice, neuroscience, relational and systemic understanding, equine-assisted learning, and mātauranga Māori. We honour whakapapa, whanaungatanga, mauri, mana, whenua, and the relationships that connect us all.</p>
-      <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;">We recognise that horses are not simply tools within a therapeutic process. They are sentient beings, with their own needs, boundaries, personalities, and ways of relating.</p>
+      <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;">For us, horses are never instruments of healing or tools in service of human wellbeing. They are sentient beings, each with their own needs, boundaries, personalities, wisdom, and ways of being in the world. We honour them not for what they can do for us, but for who they are. Within the interconnected living fabric of The Woven Universe, horses meet us in a space beyond words...</p>
       <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;">We also recognise that healing cannot always be measured through research outcomes alone. It can be experienced in moments of connection, the restoration of trust, a renewed sense of belonging, and the gradual return to oneself.</p>
       <p style="font-size:15px;line-height:1.85;color:rgba(255,255,255,.85);font-weight:300;margin-bottom:18px;text-wrap:pretty;margin-bottom:0;">Our work is informed by both evidence and lived experience, while remaining grounded in the understanding that every person, every horse, and every relationship is unique.</p>
     </div>

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="./support.js"></script>
 <style id="mm-reo-css">.mm-reo{display:block;width:100%;flex-basis:100%;font-family:'Manrope',sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#B07845;margin:4px 0 0;line-height:1.2;order:2;white-space:nowrap;font-style:normal}.mm summary,.mm>a{display:inline-flex!important;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px!important;row-gap:0!important;line-height:1.1!important}.mm{gap:34px!important}.mm details[open]{margin-bottom:6px}</style>
 <style id="menu-all">@media(min-width:769px){
@@ -253,7 +255,7 @@
     <a href="index.html#contact-section" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Contact</a>
   </div>
   <div style="display:flex;align-items:center;gap:14px;">
-    <a href="index.html" id="tr-nav-lang" onclick="try{localStorage.setItem('hearts-lang','mi')}catch(e){}" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
+    <a href="index.html?lang=mi" id="tr-nav-lang" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
     <a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Koha ♥</a>
     <button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:row;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px;"><span class="nb-lines" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="bl" style="display:block;width:26px;height:1px;background:#7A7060;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:#7A7060;transition:all .3s;"></span></span><span class="nb-label" style="display:none;">Menu</span></button>
   </div>
@@ -295,7 +297,7 @@
     <div style="display:flex;flex-direction:column;gap:3px;">
       <div data-reveal class="tc" style="display:flex;gap:56px;padding:56px 56px;background:white;border:1px solid #EDE4D8;">
         <div class="tc-full" style="width:240px;flex-shrink:0;">
-          <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#C8B9A8;margin-bottom:18px;">01</p>
+          
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:#1C1C1A;line-height:1.15;margin:0;">Who We Are</h3>
         </div>
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;">
@@ -306,7 +308,7 @@
       </div>
       <div data-reveal data-d="1" class="tc" style="display:flex;gap:56px;padding:56px 56px;background:white;border:1px solid #EDE4D8;">
         <div class="tc-full" style="width:240px;flex-shrink:0;">
-          <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#C8B9A8;margin-bottom:18px;">02</p>
+          
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:#1C1C1A;line-height:1.15;margin:0;">Who We Serve</h3>
         </div>
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;">
@@ -317,13 +319,13 @@
       </div>
       <div data-reveal data-d="2" class="tc" style="display:flex;gap:56px;padding:56px 56px;background:white;border:1px solid #EDE4D8;">
         <div class="tc-full" style="width:240px;flex-shrink:0;">
-          <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#C8B9A8;margin-bottom:18px;">03</p>
+          
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:#1C1C1A;line-height:1.15;margin:0;">What We Do</h3>
         </div>
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;">
           <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">We create spaces where healing can emerge through relationship. Guided by the wisdom of ngā hōiho and held within the Medicine Circle, our work brings together tikanga Māori, trauma-informed relational practice, systemic awareness, and the intelligence of living systems.</p>
           <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Through the interconnectedness of people, horses, whakapapa, whānau, whenua, and the wider woven universe, we support the restoration of mauri, the upholding of mana, and the reweaving of relationships.</p>
-          <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Our work creates opportunities for greater understanding, reconnection, resilience, and belonging, supporting people to rediscover their innate wisdom and move forward with renewed hope and possibility.</p>
+          <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Our work creates opportunities for greater understanding, reconnection, resilience, and belonging. We support people to reconnect with their innate wisdom and move forward with renewed hope and possibility.</p>
         </div>
       </div>
     </div>
@@ -416,7 +418,7 @@
           <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Jenny founded H.E.A.R.T.S. Charitable Trust from a deep belief in the importance of connection, belonging, and the restoration of right relationship between people, horses, whakapapa, and the natural world.</p>
           <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">With a lifetime alongside horses and more than 16 years facilitating horse-human and whānau-centred work, Jenny brings together practical wisdom, relational insight, and a profound respect for the unique nature of horses and their place within the wider web of life.</p>
           <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Jenny recognises horses as sentient beings, each with their own mauri, individuality, and way of perceiving and responding to the world. She understands them as active participants in the relationships that unfold, rather than instruments for human healing. When we are willing to slow down and pay attention, these relationships can invite deeper awareness, restore trust, and open pathways to reconnection.</p>
-          <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Her approach weaves together Te Ao Māori, mātauranga Māori, trauma-informed relational practice, and whānau constellation work. At its heart is an understanding that healing does not happen in isolation, but emerges through relationship, belonging, and opportunities to reconnect with our innate knowing.</p>
+          <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Her approach weaves together Te Ao Māori, mātauranga Māori, trauma-informed relational practice, and systemic whānau and relational exploration - The Woven Field. At its heart is an understanding that healing does not happen in isolation, but emerges through relationship, belonging, and opportunities to reconnect with our innate knowing.</p>
           <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;text-wrap:pretty;margin:0;">Through H.E.A.R.T.S., Jenny is committed to creating spaces where individuals and whānau are met with dignity, compassion, and respect, and where connection, understanding, and wellbeing can emerge in ways that honour both people and place.</p>
         </div>
       </div>

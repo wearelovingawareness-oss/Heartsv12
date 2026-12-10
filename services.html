@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="./support.js"></script>
 <style id="mm-reo-css">.mm-reo{display:block;width:100%;flex-basis:100%;font-family:'Manrope',sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#B07845;margin:4px 0 0;line-height:1.2;order:2;white-space:nowrap;font-style:normal}.mm summary,.mm>a{display:inline-flex!important;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px!important;row-gap:0!important;line-height:1.1!important}.mm{gap:34px!important}.mm details[open]{margin-bottom:6px}</style>
 <style id="menu-all">@media(min-width:769px){
@@ -255,7 +257,7 @@
     <a href="index.html#contact-section" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Contact</a>
   </div>
   <div style="display:flex;align-items:center;gap:14px;">
-    <a href="index.html" id="tr-nav-lang" onclick="try{localStorage.setItem('hearts-lang','mi')}catch(e){}" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
+    <a href="index.html?lang=mi" id="tr-nav-lang" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
     <a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Koha ♥</a>
     <button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:row;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px;"><span class="nb-lines" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="bl" style="display:block;width:26px;height:1px;background:#7A7060;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:#7A7060;transition:all .3s;"></span></span><span class="nb-label" style="display:none;">Menu</span></button>
   </div>
@@ -315,9 +317,9 @@
         <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Shared experiences for whānau and small groups, creating opportunities to strengthen relationships, deepen understanding, and foster meaningful connection. Through time alongside ngā hōiho, participants can gain new perspectives on themselves, one another, and the patterns that shape their lives.</p>
       </div>
       <div data-reveal data-d="2" class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
-        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Constellation</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">Whānau Constellations</h3>
-        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Systemic whānau constellation work alongside ngā hōiho, exploring the relationships, patterns, and connections that shape our lives. These sessions offer a gentle space to deepen awareness of family and relational dynamics, honour what has come before, and open possibilities for greater belonging, balance, and right relationship.</p>
+        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whakapapa &amp; Relational Exploration</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">The Woven Field</h3>
+        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Alongside the herd, we explore the relationships, patterns, and connections that shape our lives. These sessions offer a gentle space to deepen awareness of whānau and relational dynamics, honour what has come before, and explore possibilities for greater belonging, balance, and right relationship.</p>
       </div>
     </div>
   </div>
@@ -409,7 +411,7 @@
         <p style="font-size:15px;line-height:1.88;color:rgba(255,255,255,.82);font-weight:300;margin-bottom:20px;">Mātauranga Māori offers a deeply relational understanding of life, recognising that people are not separate from their whakapapa, their environment, or the relationships that shape their world.</p>
         <p style="font-size:15px;line-height:1.88;color:rgba(255,255,255,.82);font-weight:300;margin-bottom:20px;">These understandings are foundational to our practice, informing how we approach connection, healing, and the restoration of mauri throughout our work. This includes:</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;">
-          <li style="display:flex;gap:12px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);font-weight:300;"><span style="color:#C9A98A;">•</span><span>Whānau constellations and systemic exploration.</span></li>
+          <li style="display:flex;gap:12px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);font-weight:300;"><span style="color:#C9A98A;">•</span><span>Whakapapa, relational, and systemic exploration - The Woven Field.</span></li>
           <li style="display:flex;gap:12px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);font-weight:300;"><span style="color:#C9A98A;">•</span><span>Horse–human relational work alongside the herd.</span></li>
           <li style="display:flex;gap:12px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);font-weight:300;"><span style="color:#C9A98A;">•</span><span>Trauma-informed practice and somatic awareness.</span></li>
           <li style="display:flex;gap:12px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);font-weight:300;"><span style="color:#C9A98A;">•</span><span>Connection with whenua and Te Taiao.</span></li>

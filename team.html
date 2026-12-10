@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="./support.js"></script>
 <style id="mm-reo-css">.mm-reo{display:block;width:100%;flex-basis:100%;font-family:'Manrope',sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#B07845;margin:4px 0 0;line-height:1.2;order:2;white-space:nowrap;font-style:normal}.mm summary,.mm>a{display:inline-flex!important;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px!important;row-gap:0!important;line-height:1.1!important}.mm{gap:34px!important}.mm details[open]{margin-bottom:6px}</style>
 <style id="menu-all">@media(min-width:769px){
@@ -260,7 +262,7 @@
     <a href="testimonials.html" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Testimonials</a>
     <a href="index.html#contact-section" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Contact</a>
   </div>
-  <div style="display:flex;align-items:center;gap:14px;"><a href="index.html" id="tr-nav-lang" onclick="try{localStorage.setItem('hearts-lang','mi')}catch(e){}" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
+  <div style="display:flex;align-items:center;gap:14px;"><a href="index.html?lang=mi" id="tr-nav-lang" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
     <a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Koha ♥</a><button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:row;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px;"><span class="nb-lines" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="bl" style="display:block;width:26px;height:1px;background:#7A7060;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:#7A7060;transition:all .3s;"></span></span><span class="nb-label" style="display:none;">Menu</span></button></div>
 </nav>
 
@@ -311,6 +313,10 @@
         <div style="margin:32px 0;padding-left:24px;border-left:2px solid #B07845;">
           <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:#5A524A;line-height:1.7;font-weight:300;">When Jenny went to buy him, she asked him if he wanted to come home with her. He tucked his head under her arm. The rest is history…</p>
         </div>
+        <figure style="margin:8px 0 0;max-width:320px;">
+          <img src="tomahawk-signature.jpg" alt="Tomahawk, a brown and white pinto, standing in the bush and looking back over his shoulder" loading="lazy" style="display:block;width:100%;height:auto;"/>
+          <figcaption style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:#7A6B5C;margin-top:12px;">Tom's signature move</figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -405,8 +411,8 @@
 <section style="background:#FDFAF6;padding:0 0 120px;">
   <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
     <div class="hr-bio tc" style="display:flex;gap:0;align-items:stretch;">
-      <div class="hr-bio-img" style="flex:1;overflow:hidden;position:relative;">
-        <img src="cruz.png" alt="Cruz, a bay horse with a white blaze and white socks, standing in the paddock" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:6% center;"/>
+      <div data-reveal class="hr-bio-img ib" style="flex:0 0 48%;overflow:hidden;">
+        <img src="cruz.png" alt="Cruz, a bay horse with a white blaze and white socks, standing in the paddock" style="width:100%;height:100%;object-fit:cover;min-height:520px;object-position:6% center;"/>
       </div>
       <div data-reveal style="flex:1;background:white;padding:64px 60px;border:1px solid #EDE4D8;border-left:none;display:flex;flex-direction:column;justify-content:center;">
         <p style="font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#C8B9A8;margin-bottom:16px;">Ngā Hōiho · Son of Mystique</p>
@@ -460,7 +466,7 @@
         <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,60px);font-weight:400;color:#1C1C1A;margin-bottom:8px;">Jenny Gibbons</h2>
         <p style="font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#B07845;margin-bottom:36px;line-height:1.7;">Founder · Chairperson · Facilitator · Relational Equine Practitioner</p>
         <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">Jenny established H.E.A.R.T.S. from a deep personal and professional commitment to restoring right relationship - creating spaces where people can reconnect with themselves, their whakapapa, one another, and the living world around them.</p>
-        <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">With 16 years of facilitation experience, her work brings together tikanga Māori, trauma-informed relational practice, equine-assisted approaches, and systemic family constellation work. Guided by a deep respect for mātauranga Māori and the interconnectedness of all life, Jenny approaches healing as something that can emerge through relationship, presence, belonging, and reconnection.</p>
+        <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">With 16 years of facilitation experience, her work brings together tikanga Māori, trauma-informed relational practice, equine-assisted approaches, and systemic whānau and relational exploration - The Woven Field. Guided by a deep respect for mātauranga Māori and the interconnectedness of all life, Jenny approaches healing as something that can emerge through relationship, presence, belonging, and reconnection.</p>
         <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">At the heart of her practice is the Medicine Circle - a space held with care and respect, where not everything needs to be explained, spoken, or understood through words. Sometimes the most meaningful shifts happen in stillness, through connection, and in what emerges when we feel safe enough simply to be.</p>
         <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">Jenny works collaboratively with doctors, psychologists, psychiatrists, and other professionals, recognising the value of different perspectives and approaches in supporting whole-person wellbeing.</p>
         <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;">Her commitment is to walk alongside people - not to define their journeys or provide all the answers, but to create the conditions in which their own wisdom, strengths, and capacity for change can come forward.</p>

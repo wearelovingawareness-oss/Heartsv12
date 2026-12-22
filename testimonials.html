@@ -35,6 +35,85 @@
 }</style>
 <style id="mm-sub-colour">#hn-mm .mm-sub a,#hn-mm .mm-sub a:visited{color:#E0A266!important}#hn-mm .mm-sub a:hover{color:#F1C99B!important}</style>
 <style id="nav-btn-size">@media(min-width:769px){#tr-nav-lang,.koha-btn,#hn-nav .nb-label{font-size:10px!important;letter-spacing:.12em!important}#tr-nav-lang,.koha-btn,#hn-burger{height:34px!important;box-sizing:border-box!important}#tr-nav-lang,.koha-btn{padding:0 18px!important}.koha-btn{border:1px solid #C4824A!important}}</style>
+<style id="nav-v2">
+#hn-nav .nav2{display:none}
+#hn-nav .n2-a{font-family:'Manrope',sans-serif;font-size:15px;font-weight:500;letter-spacing:.01em;text-transform:none;color:#4E463D;background:none;border:0;cursor:pointer;padding:10px 0;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .2s ease}
+#hn-nav .n2-a:hover,#hn-nav .n2-a[aria-current="page"],#hn-nav .n2-dd.open>.n2-a{color:#1C1C1A}
+#hn-nav .n2-a[aria-current="page"]{box-shadow:inset 0 -2px 0 #C4824A}
+#hn-nav .n2-a.n2-support{color:#9A5E28;font-weight:600}
+#hn-nav .n2-arr{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease;opacity:.7}
+#hn-nav .n2-dd{position:relative}
+#hn-nav .n2-dd::after{content:'';position:absolute;top:100%;left:-10px;right:-10px;height:12px}
+#hn-nav .n2-menu{position:absolute;top:calc(100% + 10px);left:-22px;min-width:252px;background:#FDFAF6;border:1px solid #E4D9CB;box-shadow:0 16px 40px rgba(28,28,26,.14);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:5}
+#hn-nav .n2-dd:hover .n2-menu,#hn-nav .n2-dd.open .n2-menu{opacity:1;visibility:visible;transform:none}
+#hn-nav .n2-dd:hover .n2-arr,#hn-nav .n2-dd.open .n2-arr{transform:translateY(1px) rotate(-135deg)}
+#hn-nav .n2-menu a{display:block;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:#3C352E;white-space:nowrap}
+#hn-nav .n2-menu a:hover,#hn-nav .n2-menu a:focus-visible{background:#F3ECE2;color:#1C1C1A}
+#hn-nav .n2-menu a[aria-current="page"]{color:#9A5E28;font-weight:600}
+#hn-nav .n2-a:focus-visible,#hn-nav .n2-menu a:focus-visible{outline:2px solid #C4824A;outline-offset:3px}
+/* MENU STYLE SWITCH: to go back to the menu button on desktop, add class="nav-burger" to the <html> tag */
+@media(min-width:1181px){
+  html:not(.nav-burger) #hn-nav .nav2{display:flex!important;align-items:center;gap:30px;margin-left:auto;margin-right:26px}
+  html:not(.nav-burger) #hn-nav #hn-burger{display:none!important}
+  html:not(.nav-burger) #hn-nav .koha-btn{display:none!important}
+  html:not(.nav-burger) #hn-mm.mm{display:none!important}
+}
+@media(min-width:1181px) and (max-width:1360px){
+  #hn-nav .nav2{gap:22px}
+  #hn-nav .n2-a{font-size:14px}
+  #hn-nav .hearts-wordmark{font-size:30px!important}
+}
+#hn-mm .mm-reo{text-transform:none!important;letter-spacing:.03em!important;font-size:13px!important;color:#F0B57A!important}
+#hn-mm .mm-sub a,#hn-mm .mm-sub a:visited{color:rgba(255,255,255,.92)!important;text-transform:none!important;letter-spacing:0!important;font-size:19px!important}
+#hn-mm .mm-sub a:hover{color:#F1C99B!important}
+#hn-mm>a,#hn-mm summary{text-transform:none!important}
+@media(min-width:769px){#hn-mm.mm{background:rgba(22,26,22,.97)!important}}
+
+#hn-nav .n2-menu{min-width:300px;padding:8px 0 12px}
+#hn-nav .n2-menu a.n2-head{padding:16px 26px 14px;margin-bottom:6px;border-bottom:1px solid #E4D9CB;white-space:normal;font-weight:700;font-size:16px;color:#1C1C1A}
+#hn-nav .n2-menu a.n2-head span{display:block;margin-top:6px;font-weight:400;font-size:14px;line-height:1.45;color:#6B6157}
+#hn-nav .n2-menu a.n2-head:hover{background:none;color:#9A5E28}
+#hn-nav .n2-menu a:not(.n2-head){padding:10px 26px}
+#hn-nav .n2-dd:has(a[aria-current="page"])>.n2-a,#hn-nav .n2-dd.open>.n2-a,#hn-nav .n2-dd:hover>.n2-a{box-shadow:inset 0 -2px 0 #1C1C1A;color:#1C1C1A}
+#hn-nav .n2-dd:has(a[aria-current="page"])>.n2-a{box-shadow:inset 0 -2px 0 #C4824A}
+</style>
+<script id="nav-v2-js">
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('#hn-nav .n2-dd>.n2-a'):null;
+  document.querySelectorAll('#hn-nav .n2-dd.open').forEach(function(d){ if(!t||d!==t.parentNode){d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false');} });
+  if(t){var d=t.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');}
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){document.querySelectorAll('#hn-nav .n2-dd.open').forEach(function(d){d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false');});} });
+</script>
+<style id="testi-v2">@media(max-width:900px){.yt-grid{grid-template-columns:1fr!important}.t-feature{padding:40px 28px!important}}@media(max-width:768px){.tg{gap:14px!important}}</style>
+<style id="type-v2">
+/* Sentence case everywhere except the logo's "Charitable Trust" line */
+body [style*="text-transform:uppercase"]:not(.hearts-subtitle),body .btn-dk,body .la,body .koha-btn,body .na,body #tr-nav-lang,body .dd-menu a{text-transform:none!important}
+body [style*="text-transform:uppercase"]:not(.hearts-subtitle){letter-spacing:.04em!important}
+body [style*="text-transform:uppercase"][style*="font-size:9px"]:not(.hearts-reg),body [style*="text-transform:uppercase"][style*="font-size:10px"],body [style*="text-transform:uppercase"][style*="font-size:11px"],body [style*="text-transform:uppercase"][style*="font-size:12px"]{font-size:13px!important}
+body .btn-dk,body .koha-btn{letter-spacing:.02em!important}
+/* Italics only for quotes and te reo phrases */
+body [style*="font-style:italic"]{font-style:normal!important}
+body #tr-hero-maori[style],body #tr-quote[style],body span~p[style*="font-style:italic"],body .t-feature p[style*="font-style:italic"],body #more-stories p[style*="font-style:italic"]{font-style:italic!important}
+/* Comfortable reading size for body copy */
+body p[style*="font-size:14px"],body p[style*="font-size:15px"],body li[style*="font-size:14px"],body li[style*="font-size:15px"],body span[style*="font-size:15px"]{font-size:16px!important}
+body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-size:12px"]:not([style*="uppercase"]){font-size:14px!important}
+</style>
+<style id="nav-dd-dark">
+#hn-nav .n2-menu{background:rgba(24,28,24,.94)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 22px 50px rgba(0,0,0,.35)!important}
+#hn-nav .n2-menu a{color:rgba(255,255,255,.86)!important;text-shadow:none!important}
+#hn-nav .n2-menu a:hover,#hn-nav .n2-menu a:focus-visible{background:rgba(255,255,255,.06)!important;color:#F1C99B!important}
+#hn-nav .n2-menu a[aria-current="page"]{color:#F1C99B!important}
+#hn-nav .n2-menu a.n2-head{color:#FDFAF6!important;border-bottom-color:rgba(255,255,255,.12)!important}
+#hn-nav .n2-menu a.n2-head span{color:rgba(255,255,255,.66)!important}
+#hn-nav .n2-menu a.n2-head:hover{background:none!important;color:#F1C99B!important}
+</style>
+<style id="lang-nowrap">#tr-nav-lang{white-space:nowrap}</style>
+<style id="testi-wide-phone">@media(max-width:900px){
+.tc:has(>.tc-band[style*="144px"]){padding:44px 26px!important;column-gap:0!important;flex-wrap:wrap!important;flex-direction:row!important}
+.tc>.tc-band[style*="144px"]{flex:0 0 calc(100% + 52px)!important;margin:-44px -26px 30px!important}
+.tc:has(>.tc-band[style*="144px"])>div:not(.tc-band){flex:1 1 100%!important;min-width:0!important}
+}</style>
 </head>
 <body>
 <x-dc>
@@ -42,7 +121,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Testimonials - H.E.A.R.T.S. Charitable Trust</title>
 <meta name="description" content="Ngā Kupu Tautoko - words of support from people who have experienced the H.E.A.R.T.S. Medicine Circle and our herd.">
-  <link rel="icon" type="image/png" href="hearts-logo-sm.png"/>
+  <link rel="icon" type="image/png" href="hearts-favicon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -65,7 +144,7 @@
     .dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:210px;background:rgba(15,20,15,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.18);padding:8px 0;z-index:200;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s;box-shadow:0 8px 32px rgba(0,0,0,.3);}
     .dd:hover .dd-menu{opacity:1;visibility:visible;pointer-events:all;transform:translateX(-50%) translateY(0);}
     .dd-menu a{display:block;padding:11px 22px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:all .18s;border-left:2px solid transparent;}
-    .dd-menu a:hover{color:white;border-left-color:rgba(255,255,255,.6);padding-left:28px;background:rgba(255,255,255,.08);}
+    .dd-menu a:hover{color:white;border-left-color:rgba(255,255,255,.8);padding-left:28px;background:rgba(255,255,255,.08);}
     .dd-arr{font-size:5px;margin-left:2px;display:inline-block;transition:transform .2s;opacity:.3;}
     .dd:hover .dd-arr{transform:rotate(180deg);}
     .koha-btn:hover{background:#A36035!important;}
@@ -92,7 +171,7 @@
       /* NAV */
       .koha-btn{display:none!important;}
       #hn-nav{padding:14px 18px 14px 12px!important;}
-      .hearts-logo-img{height:51px!important;margin-left:-14px!important;}
+      .hearts-logo-img{height:51px!important;margin-left:0!important;}
       .hearts-wordmark{font-size:26px!important;}
       .hearts-subtitle{font-size:7.5px!important;letter-spacing:.14em!important;margin-left:.14em!important;margin-top:-4px!important;}
       .hearts-reg{display:block!important;font-size:6px!important;letter-spacing:.06em!important;margin-left:0!important;margin-top:1px!important;text-align:center!important;}
@@ -241,22 +320,23 @@
 <!-- NAV -->
 <nav id="hn-nav" style="position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 56px 18px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,250,246,.97);box-shadow:0 1px 0 rgba(0,0,0,.07);transition:all .4s ease;">
   <a href="index.html" style="display:flex;flex-direction:row;align-items:center;gap:2px;">
-    <img src="hearts-logo-sm.png" alt="" class="hearts-logo-img" style="height:62px;width:auto;flex-shrink:0;"/>
+    <img src="hearts-logo-mark.png" alt="" class="hearts-logo-img" style="height:62px;width:auto;flex-shrink:0;margin-right:8px;"/>
     <div style="display:flex;flex-direction:column;gap:2px;align-items:center;padding-right:28px;">
       <span class="hearts-wordmark" style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:500;letter-spacing:.07em;color:#1C1C1A;">H.E.A.R.T.S</span>
       <span class="hearts-subtitle" style="font-size:13px;margin-top:-7px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7A7060;">Charitable Trust</span>
       <span class="hearts-reg" style="font-size:9px;font-weight:400;letter-spacing:.1em;color:#B3A493;white-space:nowrap;">Registered Charity CC51224</span>
     </div>
   </a>
-  <div class="nl" style="display:flex;align-items:center;gap:32px;">
-    <div class="dd"><span class="na dd-label" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;cursor:pointer;display:inline-flex;align-items:center;gap:3px;">About<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="mission.html">Our Mission</a><a href="about.html">About &amp; Values</a><a href="team.html">Our Team &amp; Horses</a></div></div>
-    <div class="dd"><span class="na dd-label" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;cursor:pointer;display:inline-flex;align-items:center;gap:3px;">Our Work<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="get-involved.html#research">Research</a><a href="gallery.html">Gallery</a></div></div>
-    <a href="testimonials.html" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#C4824A;transition:all .3s;">Testimonials</a>
-    <a href="index.html#contact-section" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Contact</a>
+  <div class="nav2" role="navigation" aria-label="Main">
+    <div class="n2-dd"><button type="button" class="n2-a" aria-expanded="false" aria-haspopup="true">Our work<span class="n2-arr" aria-hidden="true"></span></button><div class="n2-menu"><a class="n2-head" href="services.html">Our work →<span>Equine-assisted support for individuals, whānau and professionals.</span></a><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="research.html">Research</a><a href="gallery.html">Gallery</a></div></div>
+    <div class="n2-dd"><button type="button" class="n2-a" aria-expanded="false" aria-haspopup="true">About<span class="n2-arr" aria-hidden="true"></span></button><div class="n2-menu"><a class="n2-head" href="about.html">About →<span>Our kaupapa, our team and our herd.</span></a><a href="mission.html">Our mission</a><a href="about.html">Our values and vision</a><a href="team.html">Our horses and our team</a></div></div>
+    <a href="testimonials.html" class="n2-a" aria-current="page">Testimonials</a>
+    <a href="get-involved.html" class="n2-a n2-support">Support our kaupapa</a>
+    <a href="index.html#contact-section" class="n2-a">Contact us</a>
   </div>
   <div style="display:flex;align-items:center;gap:14px;">
     <a href="index.html?lang=mi" id="tr-nav-lang" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
-    <a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Koha ♥</a>
+    <a href="get-involved.html" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Support our kaupapa</a>
     <button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:row;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px;"><span class="nb-lines" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="bl" style="display:block;width:26px;height:1px;background:#7A7060;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:#7A7060;transition:all .3s;"></span></span><span class="nb-label" style="display:none;">Menu</span></button>
   </div>
 </nav>
@@ -264,43 +344,56 @@
 <!-- MOBILE MENU -->
 <div id="hn-mm" class="mm">
   <button id="hn-close" style="position:absolute;top:28px;right:32px;background:none;border:none;font-size:28px;color:#9B8B7B;cursor:pointer;line-height:1;">✕</button>
-  <a href="index.html"><span class="mm-reo">Nau Mai</span>Welcome</a>
-  <details><summary><span class="mm-reo">Mō Mātou</span>About<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="mission.html">Our Mission</a><a href="about.html">About &amp; Values</a><a href="team.html">Our Team &amp; Horses</a></div></details>
-  <details><summary><span class="mm-reo">Ā Mātou Mahi</span>Our Work<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="get-involved.html#research">Research</a><a href="gallery.html">Gallery</a></div></details>
-  <a href="testimonials.html"><span class="mm-reo">Ngā Kupu Tautoko</span>Testimonials</a>
-  <details><summary><span class="mm-reo">Whakapā Mai</span>Contact<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="index.html#contact-section">Contact Us</a><a href="index.html#contact-section" data-subject="Professional Training / Supervision">Professional Training &amp; Supervision</a><a href="index.html#contact-section" data-subject="Workshops & Retreats">Workshops &amp; Retreats</a><a href="get-involved.html#volunteer">Volunteering</a><a href="index.html#contact-section" data-subject="Koha / Donation">Support Us / Koha</a><a href="index.html#contact-section" data-subject="General Enquiry">General Enquiry</a></div></details>
-  <a href="get-involved.html#koha"><span class="mm-reo">Koha</span>Donate</a>
+  <a href="index.html"><span class="mm-reo">Nau mai</span>Welcome</a>
+  <details><summary><span class="mm-reo">Mō mātou</span>About<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="mission.html">Our mission</a><a href="about.html">Our values and vision</a><a href="team.html">Our horses and our team</a></div></details>
+  <details><summary><span class="mm-reo">Ā mātou mahi</span>Our work<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="research.html">Research</a><a href="gallery.html">Gallery</a></div></details>
+  <a href="testimonials.html"><span class="mm-reo">Ngā kupu tautoko</span>Testimonials</a>
+  <a href="get-involved.html"><span class="mm-reo">Tautoko mai</span>Support our kaupapa</a>
+  <a href="index.html#contact-section"><span class="mm-reo">Whakapā mai</span>Contact us</a>
 </div>
 
-<div style="background:linear-gradient(to bottom,rgba(14,28,20,0) 0,rgba(14,28,20,0) calc(max(100vw,1600px)*.4),#13221A calc(max(100vw,1600px)*.6)),linear-gradient(rgba(14,28,20,.62),rgba(14,28,20,.62)),url('bush-bg.jpg?v=2') center top/max(100vw,1600px) auto no-repeat #13221A;">
+<div style="background:linear-gradient(to bottom,rgba(14,28,20,0) 0,rgba(14,28,20,0) calc(max(100vw,1600px)*.4),#13221A calc(max(100vw,1600px)*.6)),linear-gradient(rgba(10,20,14,.74),rgba(10,20,14,.74)),url('bush-bg.jpg?v=2') center top/max(100vw,1600px) auto no-repeat #13221A;">
 <!-- HEADER -->
 <section style="padding:170px 0 0;background:transparent;text-align:center;animation:fU 1s ease both;">
-  <p style="font-size:13px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#E0B58A;margin-bottom:2px;">Ngā Kupu Tautoko</p>
+  <p style="font-size:13px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#E0B58A;margin-bottom:2px;">Ngā kupu tautoko</p>
   <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(52px,7vw,88px);font-weight:300;color:#fff;letter-spacing:-.02em;line-height:1.05;margin-bottom:24px;">Testimonials</h1>
-  <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);max-width:600px;margin:0 auto;line-height:1.6;">We invite you into a glimpse of the experiences, insights, and meaningful shifts people have carried with them after connecting with our herd and returning to themselves.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);color:rgba(255,255,255,.95);max-width:620px;margin:0 auto;line-height:1.6;">We invite you into a glimpse of the experiences, insights, and meaningful shifts people have carried with them after connecting with our herd and returning to themselves.</p>
 </section>
 
 <!-- VIDEO TESTIMONIALS -->
 <section style="background:transparent;padding:40px 0 0;">
   <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
+    <h2 class="t-sub" style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,48px);font-weight:400;color:#fff;margin:40px 0 28px;">Watch</h2>
+    <div class="yt-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-bottom:44px;">
+      <div data-reveal class="yt-item">
+        <div style="position:relative;aspect-ratio:16/9;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);"><iframe src="https://www.youtube-nocookie.com/embed/i_tKP0wriWs?rel=0&amp;playsinline=1" title="Experiences and perspectives" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:#fff;margin:20px 0 6px;">Experiences and perspectives</h3>
+        <p style="font-size:16px;line-height:1.7;color:rgba(255,255,255,.88);">Participants share personal experiences of H.E.A.R.T.S., alongside clinical insights from Dr&nbsp;Olivia&nbsp;Notter.</p>
+      </div>
+      <div data-reveal data-d="1" class="yt-item">
+        <div style="position:relative;aspect-ratio:16/9;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);"><iframe src="https://www.youtube-nocookie.com/embed/2M_9iUal7Co?rel=0&amp;playsinline=1" title="A journey of release and strength" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:#fff;margin:20px 0 6px;">A journey of release and strength</h3>
+        <p style="font-size:16px;line-height:1.7;color:rgba(255,255,255,.88);">A client reflects on how working with the herd helped process trauma and find personal peace.</p>
+      </div>
+    </div>
     <div class="vt-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;">
-      <div data-reveal style="position:relative;aspect-ratio:9/16;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
-        <video class="vt-video" src="testimonial-video-3.mp4" poster="testimonial-poster-3.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#14100C;"></video>
+      <div data-reveal style="position:relative;aspect-ratio:4/5;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
+        <video class="vt-video" src="testimonial-video-3.mp4" poster="testimonial-poster-3.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#14100C;"></video>
         <span class="vt-play" aria-hidden="true" style="position:absolute;top:50%;left:50%;width:0;height:0;margin:-22px 0 0 -14px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent rgba(255,255,255,.72);filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));pointer-events:none;transition:opacity .3s ease,transform .3s ease;"></span>
         <span class="vt-hit" aria-label="Play or pause video" role="button" style="position:absolute;top:0;left:0;right:0;bottom:0;cursor:pointer;z-index:1;"></span>
       </div>
-      <div data-reveal data-d="1" style="position:relative;aspect-ratio:9/16;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
-        <video class="vt-video" src="testimonial-video-1.mp4" poster="testimonial-poster-1.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#14100C;"></video>
+      <div data-reveal data-d="1" style="position:relative;aspect-ratio:4/5;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
+        <video class="vt-video" src="testimonial-video-1.mp4" poster="testimonial-poster-1.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#14100C;"></video>
         <span class="vt-play" aria-hidden="true" style="position:absolute;top:50%;left:50%;width:0;height:0;margin:-22px 0 0 -14px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent rgba(255,255,255,.72);filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));pointer-events:none;transition:opacity .3s ease,transform .3s ease;"></span>
         <span class="vt-hit" aria-label="Play or pause video" role="button" style="position:absolute;top:0;left:0;right:0;bottom:0;cursor:pointer;z-index:1;"></span>
       </div>
-      <div data-reveal data-d="2" style="position:relative;aspect-ratio:9/16;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
-        <video class="vt-video" src="testimonial-video-2.mp4" poster="testimonial-poster-2.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#14100C;"></video>
+      <div data-reveal data-d="2" style="position:relative;aspect-ratio:4/5;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
+        <video class="vt-video" src="testimonial-video-2.mp4" poster="testimonial-poster-2.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#14100C;"></video>
         <span class="vt-play" aria-hidden="true" style="position:absolute;top:50%;left:50%;width:0;height:0;margin:-22px 0 0 -14px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent rgba(255,255,255,.72);filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));pointer-events:none;transition:opacity .3s ease,transform .3s ease;"></span>
         <span class="vt-hit" aria-label="Play or pause video" role="button" style="position:absolute;top:0;left:0;right:0;bottom:0;cursor:pointer;z-index:1;"></span>
       </div>
-      <div data-reveal data-d="3" style="position:relative;aspect-ratio:9/16;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
-        <video class="vt-video" src="testimonial-video-4.mp4" poster="testimonial-poster-4.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#14100C;"></video>
+      <div data-reveal data-d="3" style="position:relative;aspect-ratio:4/5;background:#14100C;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);">
+        <video class="vt-video" src="testimonial-video-4.mp4" poster="testimonial-poster-4.jpg" playsinline="playsinline" preload="none" style="cursor:pointer;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#14100C;"></video>
         <span class="vt-play" aria-hidden="true" style="position:absolute;top:50%;left:50%;width:0;height:0;margin:-22px 0 0 -14px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent rgba(255,255,255,.72);filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));pointer-events:none;transition:opacity .3s ease,transform .3s ease;"></span>
         <span class="vt-hit" aria-label="Play or pause video" role="button" style="position:absolute;top:0;left:0;right:0;bottom:0;cursor:pointer;z-index:1;"></span>
       </div>
@@ -310,132 +403,136 @@
 
 <!-- FEATURED TESTIMONIAL -->
 <section style="background:transparent;padding:0 0 100px;">
-  <div class="cw" style="max-width:860px;margin:0 auto;padding:0 56px;text-align:center;">
-    <span style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:.55;color:rgba(255,255,255,.15);display:block;margin:36px 0 0;">"</span>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:300;font-style:italic;color:white;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">One of our goals travelling through New Zealand was to watch how the EAGALA work here was performed, and we had hoped to learn more about this work. We perform EAP in Nordlandssykehuset Lofoten, Norway, a hospital in the northern part of our country. We have done this for eight years as a part of the hospital's programme in mental health services. We work with children, adolescents and adults in group and individual settings. We also do family work.</p>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:300;font-style:italic;color:white;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">Working, and exchanging experiences, with Jenny Gibbons in Ōtaki was one of our nicest happenings during our stay. She performs EAGALA work with a high ethical standard, with therapeutic experience and respect. She puts emphasis on the horse and the horses' behaviour towards her clients. She does this in a calm and gentle way, giving her clients an experience of their inner world without imposing their own views or issues upon them.</p>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:300;font-style:italic;color:white;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">Jenny also has a spiritual insight, laying behind the work, but without interfering with clients who don't share this dimension.</p>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:300;font-style:italic;color:white;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">We were very pleased with her work, and it gave us new important practice in using the horses for psychotherapy.</p>
-    <div style="width:40px;height:1px;background:rgba(255,255,255,.4);margin:14px 0 20px;"></div>
+  <div class="cw" style="max-width:1000px;margin:0 auto;padding:0 56px;">
+    <h2 class="t-sub" style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,48px);font-weight:400;color:#fff;margin:72px 0 28px;">Read what people say about us</h2>
+    <div class="t-feature" style="background:#FDFAF6;padding:56px 60px;box-shadow:0 24px 60px rgba(0,0,0,.3);">
+    <span style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:.55;color:#C4824A;display:block;margin:0 0 6px;">"</span>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:400;font-style:italic;color:#2E2822;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">One of our goals travelling through New Zealand was to watch how the EAGALA work here was performed, and we had hoped to learn more about this work. We perform EAP in Nordlandssykehuset Lofoten, Norway, a hospital in the northern part of our country. We have done this for eight years as a part of the hospital's programme in mental health services. We work with children, adolescents and adults in group and individual settings. We also do family work.</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:400;font-style:italic;color:#2E2822;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">Working, and exchanging experiences, with Jenny Gibbons in Ōtaki was one of our nicest happenings during our stay. She performs EAGALA work with a high ethical standard, with therapeutic experience and respect. She puts emphasis on the horse and the horses' behaviour towards her clients. She does this in a calm and gentle way, giving her clients an experience of their inner world without imposing their own views or issues upon them.</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:400;font-style:italic;color:#2E2822;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">Jenny also has a spiritual insight, laying behind the work, but without interfering with clients who don't share this dimension.</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.9vw,22px);font-weight:400;font-style:italic;color:#2E2822;line-height:1.7;margin-bottom:22px;text-align:left;text-wrap:pretty;">We were very pleased with her work, and it gave us new important practice in using the horses for psychotherapy.</p>
+    <div style="width:40px;height:1px;background:#C4824A;margin:14px 0 20px;"></div>
     <div style="text-align:left;">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:white;margin-bottom:4px;">Sveinung Skårset &amp; Vibeke Hannisdal</p>
-      <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);line-height:1.7;">Child Psychiatrist / Chief Physician &amp; Special Teacher · Lofoten Hospital, Norway</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#1C1C1A;margin-bottom:4px;">Sveinung Skårset &amp; Vibeke Hannisdal</p>
+      <p style="font-size:14px;font-weight:500;color:#6E6152;line-height:1.7;">Child psychiatrist / chief physician and special teacher · Lofoten Hospital, Norway</p>
     </div>
+    </div>
+    <a href="#more-stories" class="t-more" style="display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:16px;font-weight:500;color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px;">10 more stories below <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
 </div>
 
 <!-- TESTIMONIAL GRID -->
-<section style="background:#F7F3EE;padding:120px 0;">
+<section id="more-stories" style="background:#F7F3EE;padding:100px 0 120px;scroll-margin-top:110px;">
   <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
-    <div class="tg" style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+    <div class="tg" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
 
       <!-- T1 -->
-      <div data-reveal class="tcard" style="background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-1.webp') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">What Jenny and her team provide in the healing field is phenomenal. Each team member - humans and horses - contribute expansive expertise and capacities to create a supportive environment. They provide a space of no judgement, so one is able to unearth whatever is ready to be released and healed in that moment.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Workshop Participant</p>
+      <div data-reveal class="tcard" style="background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-1.webp') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">What Jenny and her team provide in the healing field is phenomenal. Each team member - humans and horses - contribute expansive expertise and capacities to create a supportive environment. They provide a space of no judgement, so one is able to unearth whatever is ready to be released and healed in that moment.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Workshop participant</p>
       </div>
 
       <!-- T2 -->
-      <div data-reveal data-d="1" class="tcard" style="background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-2.jpg') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">I was sitting in the paddock watching the horses walking around eating grass, generally just doing what horses do. Then in walk humans and there they go putting meaning to this... But once I stepped aside from my own mental chatting, opened my mind, eyes, ears and started to feel the horses - then the magic started and it hasn't stopped.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Workshop Participant</p>
+      <div data-reveal data-d="1" class="tcard" style="background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-2.jpg') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">I was sitting in the paddock watching the horses walking around eating grass, generally just doing what horses do. Then in walk humans and there they go putting meaning to this... But once I stepped aside from my own mental chatting, opened my mind, eyes, ears and started to feel the horses - then the magic started and it hasn't stopped.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Workshop participant</p>
       </div>
 
       <!-- T3 -->
-      <div data-reveal class="tcard" style="background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-3.webp') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">Wow, I have just spent the last week in a Kotahitanga workshop under the wonderful guidance of Jenny, Lisa and Jaione. This week has been so magical and spiritually uplifting for me, to see how the horses play such an intricate part of human healing. These majestic souls assist us heal by reflecting what is going on internally for us - the patience and kindness they give unconditionally is mind blowing.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Kotahitanga Workshop Participant</p>
+      <div data-reveal class="tcard" style="background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-3.webp') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">Wow, I have just spent the last week in a Kotahitanga workshop under the wonderful guidance of Jenny, Lisa and Jaione. This week has been so magical and spiritually uplifting for me, to see how the horses play such an intricate part of human healing. These majestic souls assist us heal by reflecting what is going on internally for us - the patience and kindness they give unconditionally is mind blowing.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Kotahitanga workshop participant</p>
       </div>
 
       <!-- T4 -->
-      <div data-reveal data-d="1" class="tcard" style="background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-4.jpg') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">It revealed my talents that I have in helping others and it connected me with my intuition. Most of all it showed me that there is only one thing in life that matters - to follow the path of unconditional love. And if you follow this path of your soul, the symptoms of the western depression will fade away.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Holistic Lifestyle Coach, The Netherlands</p>
+      <div data-reveal data-d="1" class="tcard" style="background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-4.jpg') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">It revealed my talents that I have in helping others and it connected me with my intuition. Most of all it showed me that there is only one thing in life that matters - to follow the path of unconditional love. And if you follow this path of your soul, the symptoms of the western depression will fade away.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Holistic lifestyle coach, The Netherlands</p>
       </div>
 
       <!-- T5 - full width dark -->
-      <div data-reveal style="grid-column:1/-1;background:linear-gradient(180deg,rgba(18,14,10,.55) 0%,rgba(18,14,10,.72) 100%),url('flowers/flower-5.jpg') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:64px 72px;display:flex;gap:80px;align-items:flex-start;" class="tc">
+      <div data-reveal style="grid-column:1/-1;background:#FDFAF6;border:1px solid #E4D9CB;padding:64px 72px;display:flex;flex-wrap:wrap;column-gap:80px;row-gap:0;align-items:flex-start;" class="tc"><div class="tc-band" aria-hidden="true" style="flex:0 0 calc(100% + 144px);height:110px;margin:-64px -72px 40px;background:url('flowers/flower-5.jpg') center/cover no-repeat #E9E0D3;"></div>
         <div style="flex:1;">
-          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:rgba(255,255,255,.1);margin-bottom:20px;display:block;">"</span>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">My whole life I have seen therapists, counsellors, psychotherapists and doctors.<br>No one could help me.<br>No one could look through my mask.<br>No one could see what was really going on.<br>And, maybe even more painfully, no one could see who I am...</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">Not feeling safe,<br>Not feeling happy,<br>Not feeling relaxed,<br>Not feeling joy,<br>Not feeling at all,<br>Only feeling pain. Lots of pain. Physical and mental.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">Depression,<br>suicide thoughts,<br>suicide plans,<br>chronic pain,<br>dissociative,<br>I have experienced them all.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">This all fitted in my life. It was my life. This has been my daily life...<br>... That’s all I’ve known for the past 17 years.<br>Legally I’m not an adult.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">The last therapist was in the hospital. My goal was learning to live with pain. I visited her every single week, for eight months. Not even once could I feel any emotion, I never cried. I never felt that I could open myself up, that I could share an emotion.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">It took the horses and Jenny five minutes:<br>I was able to cry,<br>I was able to let go,<br>I was able to heal.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">After just a few sessions, I have healed emotionally,<br>I have healed physically,<br>I have let go,<br>and</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.7;font-weight:300;margin-bottom:22px;">I can finally go further in my life without chronic pain.</p>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;display:block;">"</span>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">My whole life I have seen therapists, counsellors, psychotherapists and doctors.<br>No one could help me.<br>No one could look through my mask.<br>No one could see what was really going on.<br>And, maybe even more painfully, no one could see who I am...</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">Not feeling safe,<br>Not feeling happy,<br>Not feeling relaxed,<br>Not feeling joy,<br>Not feeling at all,<br>Only feeling pain. Lots of pain. Physical and mental.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">Depression,<br>suicide thoughts,<br>suicide plans,<br>chronic pain,<br>dissociative,<br>I have experienced them all.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">This all fitted in my life. It was my life. This has been my daily life...<br>... That’s all I’ve known for the past 17 years.<br>Legally I’m not an adult.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">The last therapist was in the hospital. My goal was learning to live with pain. I visited her every single week, for eight months. Not even once could I feel any emotion, I never cried. I never felt that I could open myself up, that I could share an emotion.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">It took the horses and Jenny five minutes:<br>I was able to cry,<br>I was able to let go,<br>I was able to heal.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">After just a few sessions, I have healed emotionally,<br>I have healed physically,<br>I have let go,<br>and</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,22px);font-style:italic;color:#2E2822;line-height:1.7;font-weight:300;margin-bottom:22px;">I can finally go further in my life without chronic pain.</p>
           <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
-          <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);">Social Worker (The Netherlands) · International Wānanga Participant, Ōtaki</p>
+          <p style="font-size:10px;font-weight:500;font-size:14px;color:#6E6152;">Social Worker (The Netherlands) · International Wānanga Participant, Ōtaki</p>
         </div>
         <div style="flex:0 0 280px;text-align:right;">
-          <p style="font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:rgba(255,255,255,.08);line-height:1;">16+</p>
-          <p style="font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);">Years of practice</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:rgba(196,130,74,.35);line-height:1;">16+</p>
+          <p style="font-size:9px;font-weight:500;letter-spacing:.06em;color:#6E6152;">Years of practice</p>
         </div>
       </div>
 
       <!-- T6 -->
-      <div data-reveal class="tcard" style="background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-1.webp') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">Jenny! You showed me that I can have gifts and that they are not just for other people. These past couple of months they have started flourishing to the point that now I walk around and see people for who they truly are - past the ego, past the programs and scripts. I feel their insecurities and their doubt and there is no judgement, just love and compassion.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Participant, New Zealand</p>
+      <div data-reveal class="tcard" style="background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-1.webp') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">Jenny! You showed me that I can have gifts and that they are not just for other people. These past couple of months they have started flourishing to the point that now I walk around and see people for who they truly are - past the ego, past the programs and scripts. I feel their insecurities and their doubt and there is no judgement, just love and compassion.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Participant, New Zealand</p>
       </div>
 
       <!-- T7 -->
-      <div data-reveal data-d="1" class="tcard" style="background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-2.jpg') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">The horse's interaction - the part they played - was completely in sync with the conversation that was taking place with the humans. There was no way that could have been rehearsed or co-ordinated by any human there. It was genuinely, profoundly real.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Workshop Participant</p>
+      <div data-reveal data-d="1" class="tcard" style="background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-2.jpg') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">The horse's interaction - the part they played - was completely in sync with the conversation that was taking place with the humans. There was no way that could have been rehearsed or co-ordinated by any human there. It was genuinely, profoundly real.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Workshop participant</p>
       </div>
 
       <!-- T10 veteran -->
-      <div data-reveal style="grid-column:1/-1;background:linear-gradient(180deg,rgba(18,14,10,.6) 0%,rgba(18,14,10,.75) 100%),url('flowers/flower-2.jpg') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:64px 72px;">
+      <div data-reveal style="grid-column:1/-1;background:#FDFAF6;border:1px solid #E4D9CB;padding:64px 72px;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-64px -72px 40px;background:url('flowers/flower-2.jpg') center/cover no-repeat #E9E0D3;"></div>
         <div style="max-width:780px;margin:0 auto;">
-          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;display:block;">"</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;display:block;">"</span>
           
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">I had no idea what to expect that day I was taken to the stables. Not really having much to do with these animals I was feeling a little anxious. I needn't have worried, the animals were well controlled during the session.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">With horses the less talking one does the better the communication. I don't make the rules, the horses do.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">I went into the field with five big horses. In the field was a lane made up of poles and with hats of the type that is used in road construction but smaller. This lane was barriered off using items and poles every ten feet or so.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">I cannot remember details of what happened exactly but I know one of the horses walked up to me and went with me up the lane. The horse waited while I took down each barrier then walked on with me. NVA uniforms, commissars and officer uniforms. The horse nudged the uniforms and then nudged me. I folded the uniforms and cried. I remembered the war and I remembered the dead. I remembered the rain washing away the blood, the colour of the dead skin and the small silly bullet entry holes. The smell of the horse was strong and kept me grounded.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">The release that day was enormous.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">The Eleni, a British people, treated the horse as a sentient being. I can see why.</p>
-          <div style="width:28px;height:1px;background:#F4C79A;margin:8px 0 14px;"></div>
-          <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Ian · Vietnam Veteran</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">I had no idea what to expect that day I was taken to the stables. Not really having much to do with these animals I was feeling a little anxious. I needn't have worried, the animals were well controlled during the session.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">With horses the less talking one does the better the communication. I don't make the rules, the horses do.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">I went into the field with five big horses. In the field was a lane made up of poles and with hats of the type that is used in road construction but smaller. This lane was barriered off using items and poles every ten feet or so.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">I cannot remember details of what happened exactly but I know one of the horses walked up to me and went with me up the lane. The horse waited while I took down each barrier then walked on with me. NVA uniforms, commissars and officer uniforms. The horse nudged the uniforms and then nudged me. I folded the uniforms and cried. I remembered the war and I remembered the dead. I remembered the rain washing away the blood, the colour of the dead skin and the small silly bullet entry holes. The smell of the horse was strong and kept me grounded.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">The release that day was enormous.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">The Eleni, a British people, treated the horse as a sentient being. I can see why.</p>
+          <div style="width:28px;height:1px;background:#C4824A;margin:8px 0 14px;"></div>
+          <p style="font-size:14px;font-weight:500;color:#6E6152;">Ian · Vietnam Veteran</p>
         </div>
       </div>
 
       <!-- T11 Hannah -->
-      <div data-reveal style="grid-column:1/-1;background:linear-gradient(180deg,rgba(18,14,10,.6) 0%,rgba(18,14,10,.75) 100%),url('flowers/flower-3.webp') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:64px 72px;">
+      <div data-reveal style="grid-column:1/-1;background:#FDFAF6;border:1px solid #E4D9CB;padding:64px 72px;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-64px -72px 40px;background:url('flowers/flower-3.webp') center/cover no-repeat #E9E0D3;"></div>
         <div style="max-width:780px;margin:0 auto;">
-          <p style="font-size:15px;line-height:1.8;color:#F6E6D2;font-weight:400;font-style:italic;margin-bottom:28px;">Hannah joined us as a university student, undertaking thesis research exploring the horse-human relationship and the insights that can emerge through time spent alongside our herd.</p>
-          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;display:block;">"</span>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">It was a challenge for me to get onto the back of Ollie, this six foot Clydesdale. I could sense his strength and stability even standing next to him, but the thought of lying on top of him made me anxious, scared to try this unknown. I had been riding growing up with our horses, but never bareback, and never in this kind of situation before. Yet I felt it was something I had to do, not just for research, but for myself. I can't explain exactly why but if I walked away from that field without seeing what it was like then I knew I would regret it.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">After I got up, stepping onto a half barrel then a whole one, with the help of Jenny and Lisa, my hips cramped up. They instructed me to lie onto my back to stretch them out and I managed to find my breath and take a moment for it to subside, which it did thankfully. There, looking up at the sky and also horizontally across the field if I tilted my head back, my view was inverted upside down, the sky becoming the ground and the grass becoming the sky. This instantly removed me from the perspective I had when I was on the ground looking at the timeline I had constructed. It made me laugh. Then I was helped to spin around so that I could stretch forward with my chest against Ollie's backside effectively. My arms lying limply down the sides of his body, and hands relaxed against his stomach. My cheek pressed against Ollie's warm body, I closed my eyes. To any observer, here I am hanging over a horse backwards trying to stay calm and still and balance and breathe. I could feel him breathing with my hands, in and out.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">It was fascinating because I was transported from my cognitive analytic mind, my safe space, where I am used to constantly thinking about things, the world, me, it's what I know. And now, I had to just feel. Physically I was supported by Ollie, literally, and emotionally, psychologically, I was experiencing this transition from being cognitively aware to just being in that very moment, to feeling. They wanted to walk through each phase of the timeline with me like this. The idea is that when you look upon it normally, feet on the ground, you are cognitively processing everything. But up there, you are experiencing only a physical oneness with the horse, every moment of their body you can feel and you have to give in or you can't balance. The whole experience becomes much more enjoyable if you choose to live in the moment.</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">Also, that feeling of vulnerability became cocooned, comforted in my arms as they hugged Ollie. It was okay. Thinking back on it, even writing it causes me to become tearful. I went from being fearful, to being fearless as I allowed that hug to envelop that inner self so that I could look upon my own timeline, with all of the pain and challenges that is too much for any child to go through, and have true empathy for myself for the first time in my life. So yeah, to an observer I was lying backwards on the back of this horse, and yet what was actually occurring, as subtle as it may seem, became mindful and limitless.</p>
-          <div style="width:28px;height:1px;background:#F4C79A;margin:8px 0 14px;"></div>
-          <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Hannah · Postgraduate Thesis Researcher</p>
+          <p style="font-size:15px;line-height:1.8;color:#6E6152;font-weight:400;font-style:italic;margin-bottom:28px;">Hannah joined us as a university student, undertaking thesis research exploring the horse-human relationship and the insights that can emerge through time spent alongside our herd.</p>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;display:block;">"</span>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">It was a challenge for me to get onto the back of Ollie, this six foot Clydesdale. I could sense his strength and stability even standing next to him, but the thought of lying on top of him made me anxious, scared to try this unknown. I had been riding growing up with our horses, but never bareback, and never in this kind of situation before. Yet I felt it was something I had to do, not just for research, but for myself. I can't explain exactly why but if I walked away from that field without seeing what it was like then I knew I would regret it.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">After I got up, stepping onto a half barrel then a whole one, with the help of Jenny and Lisa, my hips cramped up. They instructed me to lie onto my back to stretch them out and I managed to find my breath and take a moment for it to subside, which it did thankfully. There, looking up at the sky and also horizontally across the field if I tilted my head back, my view was inverted upside down, the sky becoming the ground and the grass becoming the sky. This instantly removed me from the perspective I had when I was on the ground looking at the timeline I had constructed. It made me laugh. Then I was helped to spin around so that I could stretch forward with my chest against Ollie's backside effectively. My arms lying limply down the sides of his body, and hands relaxed against his stomach. My cheek pressed against Ollie's warm body, I closed my eyes. To any observer, here I am hanging over a horse backwards trying to stay calm and still and balance and breathe. I could feel him breathing with my hands, in and out.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">It was fascinating because I was transported from my cognitive analytic mind, my safe space, where I am used to constantly thinking about things, the world, me, it's what I know. And now, I had to just feel. Physically I was supported by Ollie, literally, and emotionally, psychologically, I was experiencing this transition from being cognitively aware to just being in that very moment, to feeling. They wanted to walk through each phase of the timeline with me like this. The idea is that when you look upon it normally, feet on the ground, you are cognitively processing everything. But up there, you are experiencing only a physical oneness with the horse, every moment of their body you can feel and you have to give in or you can't balance. The whole experience becomes much more enjoyable if you choose to live in the moment.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;margin-bottom:20px;text-wrap:pretty;">Also, that feeling of vulnerability became cocooned, comforted in my arms as they hugged Ollie. It was okay. Thinking back on it, even writing it causes me to become tearful. I went from being fearful, to being fearless as I allowed that hug to envelop that inner self so that I could look upon my own timeline, with all of the pain and challenges that is too much for any child to go through, and have true empathy for myself for the first time in my life. So yeah, to an observer I was lying backwards on the back of this horse, and yet what was actually occurring, as subtle as it may seem, became mindful and limitless.</p>
+          <div style="width:28px;height:1px;background:#C4824A;margin:8px 0 14px;"></div>
+          <p style="font-size:14px;font-weight:500;color:#6E6152;">Hannah · Postgraduate thesis researcher</p>
         </div>
       </div>
 
       <!-- T9 -->
-      <div data-reveal data-d="1" class="tcard" style="grid-column:1/-1;background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,.62) 100%),url('flowers/flower-4.jpg') center/cover no-repeat #2A211A;text-shadow:0 1px 14px rgba(0,0,0,.55);padding:52px 48px;border:0;display:flex;flex-direction:column;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#F4C79A;margin-bottom:20px;">"</span>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#F4F7F8;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">On my first day at H.E.A.R.T.S., I was drawn to Tomahawk. After a few attempts and an increasingly confused horse, Tomahawk placed his head on top of the halter hanging off the pole - it made me laugh out loud. The horse himself showed me the way. I took his advice, and guess what? We reached our goal.</p>
-        <div style="width:28px;height:1px;background:#F4C79A;margin-bottom:14px;"></div>
-        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F6E6D2;">Participant & Trainee</p>
+      <div data-reveal data-d="1" class="tcard" style="grid-column:1/-1;background:#FDFAF6;border:1px solid #E4D9CB;padding:52px 48px;display:flex;flex-direction:column;"><div class="tc-band" aria-hidden="true" style="height:110px;margin:-52px -48px 36px;background:url('flowers/flower-4.jpg') center/cover no-repeat #E9E0D3;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.6;color:#C4824A;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#2E2822;line-height:1.75;font-weight:400;flex:1;margin-bottom:28px;">On my first day at H.E.A.R.T.S., I was drawn to Tomahawk. After a few attempts and an increasingly confused horse, Tomahawk placed his head on top of the halter hanging off the pole - it made me laugh out loud. The horse himself showed me the way. I took his advice, and guess what? We reached our goal.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:14px;font-weight:500;color:#6E6152;">Participant & trainee</p>
       </div>
 
     </div>
@@ -446,8 +543,8 @@
 <section style="background:#EDE4D8;padding:100px 0;text-align:center;">
   <div class="cw" style="max-width:560px;margin:0 auto;padding:0 56px;">
     <div data-reveal>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,52px);font-weight:400;color:#1C1C1A;line-height:1.1;letter-spacing:-.01em;margin-bottom:32px;">Begin Your Own Journey</h2>
-      <a href="services.html" class="btn-dk" style="display:inline-flex;align-items:center;padding:17px 52px;background:#C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .3s;">Ways We Work Together</a>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,52px);font-weight:400;color:#1C1C1A;line-height:1.1;letter-spacing:-.01em;margin-bottom:32px;">Begin your own journey</h2>
+      <a href="services.html" class="btn-dk" style="display:inline-flex;align-items:center;padding:17px 52px;background:#C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.02em;font-size:15px;transition:background .3s;">Explore our services</a>
     </div>
   </div>
 </section>
@@ -456,21 +553,21 @@
 <footer style="background:#3D5A72;padding:80px 0 40px;">
   <div class="cw" style="max-width:1100px;margin:0 auto;padding:0 56px;text-align:center;">
     <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.3vw,27px);font-style:italic;font-weight:300;color:#fff;line-height:1.6;max-width:840px;margin:0 auto 18px;">“Mā te rongo, ka mōhio; mā te mōhio, ka mārama; mā te mārama, ka mātau; mā te mātau, ka ora.”</p>
-    <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.68);line-height:1.7;max-width:640px;margin:0 auto 40px;">Through listening comes knowledge; through knowledge comes understanding; through understanding comes wisdom; through wisdom comes life and wellbeing.</p>
+    <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.8);line-height:1.7;max-width:640px;margin:0 auto 40px;">Through listening comes knowledge; through knowledge comes understanding; through understanding comes wisdom; through wisdom comes life and wellbeing.</p>
     <div style="width:46px;height:1px;background:rgba(255,255,255,.25);margin:0 auto 34px;"></div>
     <div style="display:flex;justify-content:center;gap:14px 30px;flex-wrap:wrap;margin-bottom:34px;">
-      <a href="about.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">About Our Kaupapa</a>
-      <a href="services.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Our Services</a>
-      <a href="ip.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">IP &amp; Use of Materials</a>
-      <a href="terms.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Terms of Use</a>
-      <a href="index.html#contact-section" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Contact Us</a>
+      <a href="about.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Our values and vision</a>
+      <a href="services.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Services</a>
+      <a href="ip.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">IP and use of materials</a>
+      <a href="terms.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Terms of use</a>
+      <a href="index.html#contact-section" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Contact us</a>
     </div>
     <p style="font-size:12px;color:rgba(255,255,255,.82);margin-bottom:8px;">© 2026 H.E.A.R.T.S. Charitable Trust. All rights reserved.</p>
-    <p style="font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.04em;margin-bottom:6px;">Registered Charity CC51224</p>
-    <p style="font-size:11px;font-style:italic;color:rgba(255,255,255,.55);">Grounded in bicultural practice, trauma-informed care, horse–human connection, and the wisdom of wairua.</p>
+    <p style="font-size:11px;color:rgba(255,255,255,.8);letter-spacing:.04em;margin-bottom:6px;">Registered Charity CC51224</p>
+    <p style="font-size:11px;font-style:italic;color:rgba(255,255,255,.8);">Grounded in bicultural practice, trauma-informed care, horse–human connection, and the wisdom of wairua.</p>
   </div>
   <div style="text-align:center;padding:22px 0 6px;border-top:1px solid rgba(255,255,255,.1);margin-top:34px;">
-    <p style="font-size:13px;color:rgba(255,255,255,.6);font-weight:300;">With gratitude to <a href="https://techwizards.co.nz/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);font-weight:400;text-decoration:underline;text-underline-offset:3px;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.75)'">Tech Wizards</a> for working alongside us and bringing our vision to life.</p>
+    <p style="font-size:13px;color:rgba(255,255,255,.8);font-weight:300;">With gratitude to <a href="https://techwizards.co.nz/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);font-weight:400;text-decoration:underline;text-underline-offset:3px;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.75)'">Tech Wizards</a> for working alongside us and bringing our vision to life.</p>
   </div>
 </footer>
 </x-dc>
@@ -563,6 +660,65 @@ function u(){var d=document.documentElement,max=d.scrollHeight-window.innerHeigh
 b.style.opacity=on?'1':'0';b.style.visibility=on?'visible':'hidden';b.style.transform=on?'translateY(0)':'translateY(12px)';}
 window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+</script>
+<script id="read-v3">
+(function(){
+/* READABILITY LAYER (read-v3): keeps the design, but makes sure text is big enough,
+   has enough contrast with its background, and that italics are used only for quotes. */
+var INK=[28,28,26], MIN=13;
+function rgb(s){var m=s&&s.match(/[\d.]+/g);return m?[+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]]:null}
+function lum(c){var a=[c[0],c[1],c[2]].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function mix(a,b,t){return [0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*t)})}
+function css(c){return 'rgb('+c[0]+','+c[1]+','+c[2]+')'}
+var BGEL=null;
+function bgOf(el){var e=el;BGEL=null;while(e&&e.nodeType===1){var cs=getComputedStyle(e);
+  if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
+  var b=rgb(cs.backgroundColor);if(b&&b[3]>.9){BGEL=e;return b}e=e.parentElement}return [255,255,255,1]}
+function ownText(el){var t='';for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3)t+=n.textContent}return t.trim()}
+function skip(el){return el.closest('svg,script,style,option,select,.hearts-wordmark,.hearts-subtitle,#tr-hero-maori,#tr-nav-lang,.n2-menu,[data-rd-skip]')}
+function run(){
+  var els=document.body.querySelectorAll('*');
+  for(var i=0;i<els.length;i++){var el=els[i];
+    var t=ownText(el); if(t.length<2||skip(el))continue;
+    var cs=getComputedStyle(el), r=el.getBoundingClientRect(); if(!r.width&&!r.height)continue;
+    var fs=parseFloat(cs.fontSize);
+    /* 1. minimum text size */
+    if(fs<MIN){ if(el.classList.contains('hearts-reg')){ if(fs<10.5)el.style.setProperty('font-size','10.5px','important'); }
+      else { el.style.setProperty('font-size',MIN+'px','important'); fs=MIN; } }
+    /* 1b. no all-caps text (the audit asked for sentence case) */
+    if(cs.textTransform==='uppercase'&&!el.closest('.hearts-subtitle,.hearts-reg'))el.style.setProperty('text-transform','none','important');
+    /* 2. italics only for quotes */
+    if(cs.fontStyle==='italic'){ var q=/^[\u201C\u201D"\u2018']/.test(t); if(!q)el.style.setProperty('font-style','normal','important'); }
+    /* 3. contrast */
+    var bg=bgOf(el); if(!bg)continue;
+    var tag=el.tagName, fgc=rgb(cs.color); if(!fgc)continue;
+    var fg=mix(bg,fgc,fgc[3]);
+    var big=fs>=24||(fs>=18.6&&+cs.fontWeight>=600), need=big?3:4.5;
+    if(ratio(fg,bg)>=need)continue;
+    var own=rgb(cs.backgroundColor);
+    if((tag==='A'||tag==='BUTTON')&&own&&own[3]>.9&&lum(fg)>.8&&lum(own)<.5){ /* light text on a coloured button: deepen the button */
+      var nb=own.slice(0,3),k=0; while(ratio(fg,nb)<4.6&&k++<20)nb=mix(nb,INK,.06);
+      el.style.setProperty('background-color',css(nb),'important'); el.setAttribute('data-rd-btn','');continue; }
+    var up=lum(fg)>lum(bg);
+    /* light text on a pale background means a photo or video sits behind it: leave it alone */
+    if(up&&lum(bg)>.55)continue;
+    var target=up?[255,255,255]:INK, n=fg, s=0;
+    while(ratio(n,bg)<need+.1&&s++<30)n=mix(n,target,.07);
+    if(up&&ratio([255,255,255],bg)<need&&BGEL&&BGEL!==document.body&&BGEL.tagName!=='HTML'){
+      /* even white is too faint on this colour band: deepen the band a little */
+      var nb=bg.slice(0,3),k=0; while(ratio([255,255,255],nb)<need+.2&&k++<20)nb=mix(nb,INK,.05);
+      BGEL.style.setProperty('background-color',css(nb),'important'); n=[255,255,255];
+    }
+    el.style.setProperty('color',css(n),'important');
+  }
+}
+var tm;function later(){clearTimeout(tm);tm=setTimeout(run,250)}
+if(document.readyState==='complete')later();else window.addEventListener('load',later);
+setTimeout(run,1200);
+new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].type==='childList'&&m[i].addedNodes.length){later();return}}}).observe(document.documentElement,{childList:true,subtree:true});
+var st=document.createElement('style');st.textContent='[data-rd-btn]:hover{filter:brightness(.88)}';document.head.appendChild(st);
+})();
 </script>
 </body>
 </html>

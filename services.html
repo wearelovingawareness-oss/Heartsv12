@@ -35,6 +35,79 @@
 }</style>
 <style id="mm-sub-colour">#hn-mm .mm-sub a,#hn-mm .mm-sub a:visited{color:#E0A266!important}#hn-mm .mm-sub a:hover{color:#F1C99B!important}</style>
 <style id="nav-btn-size">@media(min-width:769px){#tr-nav-lang,.koha-btn,#hn-nav .nb-label{font-size:10px!important;letter-spacing:.12em!important}#tr-nav-lang,.koha-btn,#hn-burger{height:34px!important;box-sizing:border-box!important}#tr-nav-lang,.koha-btn{padding:0 18px!important}.koha-btn{border:1px solid #C4824A!important}}</style>
+<style id="nav-v2">
+#hn-nav .nav2{display:none}
+#hn-nav .n2-a{font-family:'Manrope',sans-serif;font-size:15px;font-weight:500;letter-spacing:.01em;text-transform:none;color:#4E463D;background:none;border:0;cursor:pointer;padding:10px 0;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .2s ease}
+#hn-nav .n2-a:hover,#hn-nav .n2-a[aria-current="page"],#hn-nav .n2-dd.open>.n2-a{color:#1C1C1A}
+#hn-nav .n2-a[aria-current="page"]{box-shadow:inset 0 -2px 0 #C4824A}
+#hn-nav .n2-a.n2-support{color:#9A5E28;font-weight:600}
+#hn-nav .n2-arr{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease;opacity:.7}
+#hn-nav .n2-dd{position:relative}
+#hn-nav .n2-dd::after{content:'';position:absolute;top:100%;left:-10px;right:-10px;height:12px}
+#hn-nav .n2-menu{position:absolute;top:calc(100% + 10px);left:-22px;min-width:252px;background:#FDFAF6;border:1px solid #E4D9CB;box-shadow:0 16px 40px rgba(28,28,26,.14);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:5}
+#hn-nav .n2-dd:hover .n2-menu,#hn-nav .n2-dd.open .n2-menu{opacity:1;visibility:visible;transform:none}
+#hn-nav .n2-dd:hover .n2-arr,#hn-nav .n2-dd.open .n2-arr{transform:translateY(1px) rotate(-135deg)}
+#hn-nav .n2-menu a{display:block;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:#3C352E;white-space:nowrap}
+#hn-nav .n2-menu a:hover,#hn-nav .n2-menu a:focus-visible{background:#F3ECE2;color:#1C1C1A}
+#hn-nav .n2-menu a[aria-current="page"]{color:#9A5E28;font-weight:600}
+#hn-nav .n2-a:focus-visible,#hn-nav .n2-menu a:focus-visible{outline:2px solid #C4824A;outline-offset:3px}
+/* MENU STYLE SWITCH: to go back to the menu button on desktop, add class="nav-burger" to the <html> tag */
+@media(min-width:1181px){
+  html:not(.nav-burger) #hn-nav .nav2{display:flex!important;align-items:center;gap:30px;margin-left:auto;margin-right:26px}
+  html:not(.nav-burger) #hn-nav #hn-burger{display:none!important}
+  html:not(.nav-burger) #hn-nav .koha-btn{display:none!important}
+  html:not(.nav-burger) #hn-mm.mm{display:none!important}
+}
+@media(min-width:1181px) and (max-width:1360px){
+  #hn-nav .nav2{gap:22px}
+  #hn-nav .n2-a{font-size:14px}
+  #hn-nav .hearts-wordmark{font-size:30px!important}
+}
+#hn-mm .mm-reo{text-transform:none!important;letter-spacing:.03em!important;font-size:13px!important;color:#F0B57A!important}
+#hn-mm .mm-sub a,#hn-mm .mm-sub a:visited{color:rgba(255,255,255,.92)!important;text-transform:none!important;letter-spacing:0!important;font-size:19px!important}
+#hn-mm .mm-sub a:hover{color:#F1C99B!important}
+#hn-mm>a,#hn-mm summary{text-transform:none!important}
+@media(min-width:769px){#hn-mm.mm{background:rgba(22,26,22,.97)!important}}
+
+#hn-nav .n2-menu{min-width:300px;padding:8px 0 12px}
+#hn-nav .n2-menu a.n2-head{padding:16px 26px 14px;margin-bottom:6px;border-bottom:1px solid #E4D9CB;white-space:normal;font-weight:700;font-size:16px;color:#1C1C1A}
+#hn-nav .n2-menu a.n2-head span{display:block;margin-top:6px;font-weight:400;font-size:14px;line-height:1.45;color:#6B6157}
+#hn-nav .n2-menu a.n2-head:hover{background:none;color:#9A5E28}
+#hn-nav .n2-menu a:not(.n2-head){padding:10px 26px}
+#hn-nav .n2-dd:has(a[aria-current="page"])>.n2-a,#hn-nav .n2-dd.open>.n2-a,#hn-nav .n2-dd:hover>.n2-a{box-shadow:inset 0 -2px 0 #1C1C1A;color:#1C1C1A}
+#hn-nav .n2-dd:has(a[aria-current="page"])>.n2-a{box-shadow:inset 0 -2px 0 #C4824A}
+</style>
+<script id="nav-v2-js">
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('#hn-nav .n2-dd>.n2-a'):null;
+  document.querySelectorAll('#hn-nav .n2-dd.open').forEach(function(d){ if(!t||d!==t.parentNode){d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false');} });
+  if(t){var d=t.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');}
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){document.querySelectorAll('#hn-nav .n2-dd.open').forEach(function(d){d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false');});} });
+</script>
+<style id="type-v2">
+/* Sentence case everywhere except the logo's "Charitable Trust" line */
+body [style*="text-transform:uppercase"]:not(.hearts-subtitle),body .btn-dk,body .la,body .koha-btn,body .na,body #tr-nav-lang,body .dd-menu a{text-transform:none!important}
+body [style*="text-transform:uppercase"]:not(.hearts-subtitle){letter-spacing:.04em!important}
+body [style*="text-transform:uppercase"][style*="font-size:9px"]:not(.hearts-reg),body [style*="text-transform:uppercase"][style*="font-size:10px"],body [style*="text-transform:uppercase"][style*="font-size:11px"],body [style*="text-transform:uppercase"][style*="font-size:12px"]{font-size:13px!important}
+body .btn-dk,body .koha-btn{letter-spacing:.02em!important}
+/* Italics only for quotes and te reo phrases */
+body [style*="font-style:italic"]{font-style:normal!important}
+body #tr-hero-maori[style],body #tr-quote[style],body span~p[style*="font-style:italic"],body .t-feature p[style*="font-style:italic"],body #more-stories p[style*="font-style:italic"]{font-style:italic!important}
+/* Comfortable reading size for body copy */
+body p[style*="font-size:14px"],body p[style*="font-size:15px"],body li[style*="font-size:14px"],body li[style*="font-size:15px"],body span[style*="font-size:15px"]{font-size:16px!important}
+body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-size:12px"]:not([style*="uppercase"]){font-size:14px!important}
+</style>
+<style id="nav-dd-dark">
+#hn-nav .n2-menu{background:rgba(24,28,24,.94)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 22px 50px rgba(0,0,0,.35)!important}
+#hn-nav .n2-menu a{color:rgba(255,255,255,.86)!important;text-shadow:none!important}
+#hn-nav .n2-menu a:hover,#hn-nav .n2-menu a:focus-visible{background:rgba(255,255,255,.06)!important;color:#F1C99B!important}
+#hn-nav .n2-menu a[aria-current="page"]{color:#F1C99B!important}
+#hn-nav .n2-menu a.n2-head{color:#FDFAF6!important;border-bottom-color:rgba(255,255,255,.12)!important}
+#hn-nav .n2-menu a.n2-head span{color:rgba(255,255,255,.66)!important}
+#hn-nav .n2-menu a.n2-head:hover{background:none!important;color:#F1C99B!important}
+</style>
+<style id="lang-nowrap">#tr-nav-lang{white-space:nowrap}</style>
 </head>
 <body>
 <x-dc>
@@ -42,7 +115,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Services - H.E.A.R.T.S. Charitable Trust</title>
 <meta name="description" content="Equine-assisted therapy and healing services at H.E.A.R.T.S. Charitable Trust, Ōtaki - trauma-informed, culturally grounded care.">
-  <link rel="icon" type="image/png" href="hearts-logo-sm.png"/>
+  <link rel="icon" type="image/png" href="hearts-favicon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -58,7 +131,7 @@
     .na:hover{opacity:1!important;font-weight:700!important;letter-spacing:.06em!important;transform:scale(1.08);transition:all .2s ease!important}
     .mm{display:none;position:fixed;inset:0;z-index:998;background:#F3E6D3;flex-direction:column;align-items:center;justify-content:center;gap:40px}
     .mm.open{display:flex}.mm a{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:#1C1C1A;}.mm a:hover{color:#B07845}
-    .sc:hover{border-color:#B07845!important;transform:translateY(-4px)!important;box-shadow:0 12px 40px rgba(0,0,0,.08)!important}
+
     .btn-dk:hover{background:#A36035!important}
     @keyframes fU{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
     @media(max-width:900px){
@@ -76,7 +149,7 @@
     .dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:210px;background:rgba(15,20,15,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.18);padding:8px 0;z-index:200;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s;box-shadow:0 8px 32px rgba(0,0,0,.3);}
     .dd:hover .dd-menu{opacity:1;visibility:visible;pointer-events:all;transform:translateX(-50%) translateY(0);}
     .dd-menu a{display:block;padding:11px 22px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:all .18s;border-left:2px solid transparent;}
-    .dd-menu a:hover{color:white;border-left-color:rgba(255,255,255,.6);padding-left:28px;background:rgba(255,255,255,.08);}
+    .dd-menu a:hover{color:white;border-left-color:rgba(255,255,255,.8);padding-left:28px;background:rgba(255,255,255,.08);}
     .dd-arr{font-size:5px;margin-left:2px;display:inline-block;transition:transform .2s;opacity:.3;}
     .dd:hover .dd-arr{transform:rotate(180deg);}
     .koha-btn:hover{background:#A36035!important;}
@@ -96,7 +169,7 @@
       /* NAV */
       .koha-btn{display:none!important;}
       #hn-nav{padding:14px 18px 14px 12px!important;}
-      .hearts-logo-img{height:51px!important;margin-left:-14px!important;}
+      .hearts-logo-img{height:51px!important;margin-left:0!important;}
       .hearts-wordmark{font-size:26px!important;}
       .hearts-subtitle{font-size:7.5px!important;letter-spacing:.14em!important;margin-left:.14em!important;margin-top:-4px!important;}
       .hearts-reg{display:block!important;font-size:6px!important;letter-spacing:.06em!important;margin-left:0!important;margin-top:1px!important;text-align:center!important;}
@@ -243,22 +316,23 @@
 <!-- NAV -->
 <nav id="hn-nav" style="position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 56px 18px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,250,246,.97);box-shadow:0 1px 0 rgba(0,0,0,.07);transition:all .4s ease;">
   <a href="index.html" style="display:flex;flex-direction:row;align-items:center;gap:2px;">
-    <img src="hearts-logo-sm.png" alt="" class="hearts-logo-img" style="height:62px;width:auto;flex-shrink:0;"/>
+    <img src="hearts-logo-mark.png" alt="" class="hearts-logo-img" style="height:62px;width:auto;flex-shrink:0;margin-right:8px;"/>
     <div style="display:flex;flex-direction:column;gap:2px;align-items:center;padding-right:28px;">
       <span class="hearts-wordmark" style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:500;letter-spacing:.07em;color:#1C1C1A;">H.E.A.R.T.S</span>
       <span class="hearts-subtitle" style="font-size:13px;margin-top:-7px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7A7060;">Charitable Trust</span>
       <span class="hearts-reg" style="font-size:9px;font-weight:400;letter-spacing:.1em;color:#B3A493;white-space:nowrap;">Registered Charity CC51224</span>
     </div>
   </a>
-  <div class="nl" style="display:flex;align-items:center;gap:32px;">
-    <div class="dd"><span class="na dd-label" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;cursor:pointer;display:inline-flex;align-items:center;gap:3px;">About<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="mission.html">Our Mission</a><a href="about.html">About &amp; Values</a><a href="team.html">Our Team &amp; Horses</a></div></div>
-    <div class="dd"><span class="na dd-label" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#C4824A;cursor:pointer;display:inline-flex;align-items:center;gap:3px;">Our Work<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="get-involved.html#research">Research</a><a href="gallery.html">Gallery</a></div></div>
-    <a href="testimonials.html" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Testimonials</a>
-    <a href="index.html#contact-section" class="na" style="font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7A7060;transition:all .3s;">Contact</a>
+  <div class="nav2" role="navigation" aria-label="Main">
+    <div class="n2-dd"><button type="button" class="n2-a" aria-expanded="false" aria-haspopup="true">Our work<span class="n2-arr" aria-hidden="true"></span></button><div class="n2-menu"><a class="n2-head" href="services.html">Our work →<span>Equine-assisted support for individuals, whānau and professionals.</span></a><a href="services.html" aria-current="page">Services</a><a href="programs.html">Programmes</a><a href="research.html">Research</a><a href="gallery.html">Gallery</a></div></div>
+    <div class="n2-dd"><button type="button" class="n2-a" aria-expanded="false" aria-haspopup="true">About<span class="n2-arr" aria-hidden="true"></span></button><div class="n2-menu"><a class="n2-head" href="about.html">About →<span>Our kaupapa, our team and our herd.</span></a><a href="mission.html">Our mission</a><a href="about.html">Our values and vision</a><a href="team.html">Our horses and our team</a></div></div>
+    <a href="testimonials.html" class="n2-a">Testimonials</a>
+    <a href="get-involved.html" class="n2-a n2-support">Support our kaupapa</a>
+    <a href="index.html#contact-section" class="n2-a">Contact us</a>
   </div>
   <div style="display:flex;align-items:center;gap:14px;">
     <a href="index.html?lang=mi" id="tr-nav-lang" title="View the homepage in Te Reo Māori" style="border:1px solid rgba(0,0,0,.22);color:#7A7060;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;line-height:1;display:inline-flex;align-items:center;transition:all .25s;" onmouseover="this.style.background='rgba(0,0,0,.04)';this.style.color='#1C1C1A'" onmouseout="this.style.background='transparent';this.style.color='#7A7060'">EN | Te Reo</a>
-    <a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Koha ♥</a>
+    <a href="get-involved.html" class="koha-btn" style="background:#C4824A;color:white;height:34px;padding:0 20px;font-size:10px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Support our kaupapa</a>
     <button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:row;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px;"><span class="nb-lines" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="bl" style="display:block;width:26px;height:1px;background:#7A7060;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:#7A7060;transition:all .3s;"></span></span><span class="nb-label" style="display:none;">Menu</span></button>
   </div>
 </nav>
@@ -266,12 +340,12 @@
 <!-- MOBILE MENU -->
 <div id="hn-mm" class="mm">
   <button id="hn-close" style="position:absolute;top:28px;right:32px;background:none;border:none;font-size:28px;color:#9B8B7B;cursor:pointer;line-height:1;">✕</button>
-  <a href="index.html"><span class="mm-reo">Nau Mai</span>Welcome</a>
-  <details><summary><span class="mm-reo">Mō Mātou</span>About<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="mission.html">Our Mission</a><a href="about.html">About &amp; Values</a><a href="team.html">Our Team &amp; Horses</a></div></details>
-  <details><summary><span class="mm-reo">Ā Mātou Mahi</span>Our Work<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="get-involved.html#research">Research</a><a href="gallery.html">Gallery</a></div></details>
-  <a href="testimonials.html"><span class="mm-reo">Ngā Kupu Tautoko</span>Testimonials</a>
-  <details><summary><span class="mm-reo">Whakapā Mai</span>Contact<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="index.html#contact-section">Contact Us</a><a href="index.html#contact-section" data-subject="Professional Training / Supervision">Professional Training &amp; Supervision</a><a href="index.html#contact-section" data-subject="Workshops & Retreats">Workshops &amp; Retreats</a><a href="get-involved.html#volunteer">Volunteering</a><a href="index.html#contact-section" data-subject="Koha / Donation">Support Us / Koha</a><a href="index.html#contact-section" data-subject="General Enquiry">General Enquiry</a></div></details>
-  <a href="get-involved.html#koha"><span class="mm-reo">Koha</span>Donate</a>
+  <a href="index.html"><span class="mm-reo">Nau mai</span>Welcome</a>
+  <details><summary><span class="mm-reo">Mō mātou</span>About<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="mission.html">Our mission</a><a href="about.html">Our values and vision</a><a href="team.html">Our horses and our team</a></div></details>
+  <details><summary><span class="mm-reo">Ā mātou mahi</span>Our work<span class="mm-arr">▾</span></summary><div class="mm-sub"><a href="services.html">Services</a><a href="programs.html">Programmes</a><a href="research.html">Research</a><a href="gallery.html">Gallery</a></div></details>
+  <a href="testimonials.html"><span class="mm-reo">Ngā kupu tautoko</span>Testimonials</a>
+  <a href="get-involved.html"><span class="mm-reo">Tautoko mai</span>Support our kaupapa</a>
+  <a href="index.html#contact-section"><span class="mm-reo">Whakapā mai</span>Contact us</a>
 </div>
 
 <!-- HERO -->
@@ -288,9 +362,10 @@
 <section class="sp" style="background:#FDFAF6;padding:120px 0;text-align:center;">
   <div class="cw" style="max-width:800px;margin:0 auto;padding:0 56px;">
     <div data-reveal>
-      <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Three Pathways</p>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,50px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">Three pathways, one shared kaupapa.</h2>
-      <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;">Personal and whānau support, professional learning, and collective experiences — each creating opportunities for connection, understanding, and growth, guided by the needs, strengths, and aspirations of those who walk alongside us.</p>
+      <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Our services</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,50px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">Two pathways, one shared kaupapa.</h2>
+      <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;">Ongoing relational support for individuals and whānau, and mentoring and referral pathways for practitioners — each creating opportunities for connection, understanding, and growth, guided by the needs, strengths, and aspirations of those who walk alongside us.</p>
+      <p style="font-size:16px;line-height:1.8;color:#5A524A;margin-top:18px;">Looking for workshops, retreats, training, supervision or funding support? See <a href="programs.html" style="color:#9A5E28;text-decoration:underline;text-underline-offset:3px;">Programmes</a>.</p>
     </div>
   </div>
 </section>
@@ -300,24 +375,24 @@
   <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px 80px;">
     <div data-reveal style="margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid #EDE4D8;">
       <div style="display:flex;align-items:baseline;gap:24px;margin-bottom:12px;">
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Individual &amp; Personal Support</h2>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Individual &amp; personal support</h2>
       </div>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;max-width:640px;">For individuals, whānau, and small groups seeking opportunities for healing, reconnection, and support.</p>
       
     </div>
     <div class="sg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
-      <div data-reveal class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
+      <div data-reveal class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;">
         <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Individual</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">One-to-One Sessions</h3>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">One-to-one sessions</h3>
         <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Individual sessions alongside ngā hōiho, held within the Medicine Circle. An opportunity to slow down, deepen awareness, explore personal experiences, and reconnect with yourself through relationship with the herd, the whenua, and the wisdom that already exists within you.</p>
       </div>
-      <div data-reveal data-d="1" class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
+      <div data-reveal data-d="1" class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;">
         <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whānau</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">Whānau and Group Sessions</h3>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">Whānau and group sessions</h3>
         <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Shared experiences for whānau and small groups, creating opportunities to strengthen relationships, deepen understanding, and foster meaningful connection. Through time alongside ngā hōiho, participants can gain new perspectives on themselves, one another, and the patterns that shape their lives.</p>
       </div>
-      <div data-reveal data-d="2" class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
-        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whakapapa &amp; Relational Exploration</p>
+      <div data-reveal data-d="2" class="sc" style="background:white;padding:44px 40px;border:1px solid #EDE4D8;">
+        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whakapapa &amp; relational exploration</p>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">The Woven Field</h3>
         <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Alongside the herd, we explore the relationships, patterns, and connections that shape our lives. These sessions offer a gentle space to deepen awareness of whānau and relational dynamics, honour what has come before, and explore possibilities for greater belonging, balance, and right relationship.</p>
       </div>
@@ -330,47 +405,23 @@
   <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px 80px;">
     <div data-reveal style="margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid #EDE4D8;">
       <div style="display:flex;align-items:baseline;gap:24px;margin-bottom:12px;">
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Professional &amp; Practitioner Pathways</h2>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Professional &amp; practitioner pathways</h2>
       </div>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;max-width:640px;">For those working in helping, leadership, and relational fields, offering opportunities to deepen understanding and practice through embodied learning, reflection, and meaningful connection.</p>
     </div>
     <div class="sg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
-      <div data-reveal class="sc" style="background:#F0EBE3;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
-        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">One-to-One</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">One-to-One Mentoring</h3>
+      <div data-reveal class="sc" style="background:#F0EBE3;padding:44px 40px;border:1px solid #EDE4D8;">
+        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">One-to-one</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">One-to-one mentoring</h3>
         <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Individual mentoring for practitioners, leaders, and those working alongside people and whānau. These sessions offer space to reflect on practice, deepen relational understanding, explore embodied awareness, and bring culturally grounded perspectives into everyday work.</p>
       </div>
-      <div data-reveal data-d="1" class="sc" style="background:#F0EBE3;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
-        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Development</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">Training &amp; Professional Development</h3>
-        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">We offer workshops, wānanga, and professional learning experiences grounded in trauma-informed practice, Te Ao Māori, relational approaches, and the wisdom of the horse–human relationship. By weaving together theory, lived experience, and embodied learning, these spaces support practitioners to deepen their understanding, confidence, and capacity.</p>
-      </div>
-      <div data-reveal data-d="2" class="sc" style="background:#F0EBE3;padding:44px 40px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
+      <div data-reveal data-d="2" class="sc" style="background:#F0EBE3;padding:44px 40px;border:1px solid #EDE4D8;">
         <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Partnership</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">Referrer &amp; Agency Partnerships</h3>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#1C1C1A;margin-bottom:16px;">Referrer &amp; agency partnerships</h3>
         <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">We partner with GPs, mental health professionals, community organisations, and support services to build thoughtful, collaborative pathways of care. Through open communication and shared understanding, we ensure every person is supported with continuity, dignity, and respect for their unique circumstances.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PATHWAY 3 -->
-<section style="background:#F7F3EE;padding:0 0 80px;">
-  <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px 80px;">
-    <div data-reveal style="margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid #EDE4D8;">
-      <div style="display:flex;align-items:baseline;gap:24px;margin-bottom:12px;">
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Community &amp; Collective Learning</h2>
-      </div>
-      <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;max-width:640px;">For organisations, teams, communities, and groups seeking to strengthen relationships, deepen understanding, and explore new possibilities for collective wellbeing.</p>
-    </div>
-    <div class="sg" style="display:grid;grid-template-columns:repeat(2,1fr);gap:3px;">
-      <div data-reveal class="sc" style="background:white;padding:52px 48px;border:1px solid #EDE4D8;transition:all .3s;cursor:default;">
-        <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Community</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:#1C1C1A;margin-bottom:16px;line-height:1.2;">Community Wānanga &amp; Workshops</h3>
-        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Gatherings that weave together the wisdom of Te Ao Māori, ngā hōiho, the whenua, and community. Through shared learning, reflection, and meaningful connection, participants are invited to deepen understanding, nurture belonging, and contribute to the wellbeing of people, place, and future generations.</p>
-      </div>
-      <div data-reveal data-d="1" style="background:#C4824A;padding:52px 48px;display:flex;flex-direction:column;justify-content:flex-end;">
-        <span style="font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;color:rgba(255,255,255,.1);line-height:1;margin-bottom:24px;">"</span>
+      <div data-reveal data-d="2" style="background:#C4824A;padding:52px 48px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;color:rgba(255,255,255,.8);line-height:1;margin-bottom:24px;">"</span>
         <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.65;margin-bottom:20px;">Sometimes healing begins not with changing who we are, but with rediscovering where we belong and the connections that remind us of who we are.</p>
         <p style="font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);">H.E.A.R.T.S. Charitable Trust</p>
       </div>
@@ -383,14 +434,14 @@
   <div class="cw" style="max-width:760px;margin:0 auto;padding:0 56px;">
     <div data-reveal style="margin-bottom:72px;">
       <p style="font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whakarongo</p>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">Deep Listening and the Wisdom of Presence</h2>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">Deep listening and the wisdom of presence</h2>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:20px;">Our practice is guided by whakarongo. While often translated simply as “listening,” within Te Ao Māori it invites a deeper, whole-self attentiveness — listening through the body, senses, heart, and spirit.</p>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:20px;">At H.E.A.R.T.S., listening reaches beyond spoken words. It means attuning to what is felt and sensed within ourselves, one another, and the wider environment — honouring the stories carried in the body, the wisdom within relationships, and the subtle communication of ngā hōiho and the whenua.</p>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:0px;">This approach aligns with trauma-informed care and phenomenology, valuing curiosity, presence, and open observation over assumptions or predetermined answers. Rather than rushing to diagnose or interpret, we hold a relational space where people can uncover their own meaning and understanding.</p>
     </div>
     <div data-reveal style="padding-top:64px;border-top:1px solid #EDE4D8;">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px;">The Wisdom of Deep Hanging Out</h2>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:#9B8B7B;margin-bottom:32px;">The Art of Simply Being</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px;">The wisdom of deep hanging out</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:#9B8B7B;margin-bottom:32px;">The art of simply being</p>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:20px;">In cultural anthropology, there is a recognised methodology known as Deep Hanging Out. It describes the intentional practice of slowing down, setting aside agendas, and spending time in genuine relationship with people and place. Rather than trying to control the experience, the practitioner becomes present enough for insight and understanding to emerge naturally.</p>
       <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.4vw,28px);font-style:italic;font-weight:400;color:#C4824A;line-height:1.4;margin:36px 0;">As horse people, this is something we have long understood.</p>
       <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:20px;">What may appear from the outside as “just sitting in the paddock” is often one of the most important parts of the work. There is no task to complete, no performance required, and nowhere to be other than where we are. We simply spend time in relationship with the herd.</p>
@@ -406,8 +457,8 @@
   <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
     <div class="tc" style="display:flex;gap:80px;align-items:flex-start;">
       <div data-reveal style="flex:1;">
-        <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:20px;">Our Foundational Framework</p>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:white;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">From a Mātauranga Māori Lens</h2>
+        <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:20px;">Our foundational framework</p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:white;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">From a Mātauranga Māori lens</h2>
         <p style="font-size:15px;line-height:1.88;color:rgba(255,255,255,.82);font-weight:300;margin-bottom:20px;">Mātauranga Māori offers a deeply relational understanding of life, recognising that people are not separate from their whakapapa, their environment, or the relationships that shape their world.</p>
         <p style="font-size:15px;line-height:1.88;color:rgba(255,255,255,.82);font-weight:300;margin-bottom:20px;">These understandings are foundational to our practice, informing how we approach connection, healing, and the restoration of mauri throughout our work. This includes:</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;">
@@ -428,14 +479,14 @@
             <p style="font-size:13px;color:rgba(255,255,255,.88);font-weight:300;line-height:1.7;">Wairua is an integral dimension of our being and our relationship with the world around us. It acknowledges the connections that extend beyond what can be seen or expressed in words. It invites us to listen deeply, recognise what is felt and sensed, and honour the spiritual dimensions of our relationship with ourselves, others, our tīpuna, and the natural world.</p>
           </div>
           <div style="background:#242220;padding:28px 32px;border-left:2px solid #B07845;">
-            <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:rgba(255,255,255,.7);margin-bottom:8px;">A Place of Belonging</p>
+            <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:rgba(255,255,255,.7);margin-bottom:8px;">A place of belonging</p>
             <p style="font-size:13px;color:rgba(255,255,255,.88);font-weight:300;line-height:1.7;">Belonging is fundamental to our sense of connection and wellbeing. Within a relational understanding of healing, there is space to acknowledge those who have been forgotten, excluded, or disconnected. When people, experiences, and relationships are recognised, honoured, and welcomed, opportunities emerge for reconnection, restored dignity, and a renewed sense of belonging.</p>
           </div>
         </div>
         </div>
     </div>
     <div data-reveal style="margin-top:72px;padding-top:56px;border-top:1px solid rgba(255,255,255,.18);max-width:860px;">
-      <p style="font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#C9A98A;margin-bottom:16px;">An Important Distinction</p>
+      <p style="font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#C9A98A;margin-bottom:16px;">An important distinction</p>
       <p style="font-size:15px;line-height:1.88;color:rgba(255,255,255,.82);font-weight:300;margin:0;">Mātauranga Māori is not a single, fixed framework. Understandings and expressions differ across iwi, hapū, and whānau. The wording above is intended as a broad introduction, rather than a definitive or exhaustive account of Māori knowledge.</p>
     </div>
   </div>
@@ -445,14 +496,14 @@
 <section style="background:#EDE4D8;padding:120px 0;text-align:center;">
   <div class="cw" style="max-width:600px;margin:0 auto;padding:0 56px;">
     <div data-reveal>
-      <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#9B8B7B;margin-bottom:20px;">Begin the Journey</p>
+      <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#9B8B7B;margin-bottom:20px;">Begin the journey</p>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,56px);font-weight:400;color:#1C1C1A;line-height:1.1;letter-spacing:-.01em;margin-bottom:16px;">He waka eke noa</h2>
       <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#9B8B7B;margin-bottom:36px;">Kia mahi tahi tātou.</p>
       <p style="font-size:15px;line-height:1.82;color:#5A524A;font-weight:300;margin-bottom:16px;">Healing is not a journey we need to navigate alone.</p>
       <p style="font-size:15px;line-height:1.82;color:#5A524A;font-weight:300;margin-bottom:16px;">Whether you are seeking support for yourself or your whānau, exploring a referral, or interested in a collaborative partnership, we welcome the opportunity to connect.</p>
       <p style="font-size:15px;line-height:1.82;color:#5A524A;font-weight:300;margin-bottom:16px;">Every journey begins somewhere. We invite you to start a conversation with us and explore what the next steps might look like.</p>
       <div style="height:32px;"></div>
-      <a href="index.html#contact-section" class="btn-dk" style="display:inline-flex;align-items:center;padding:18px 56px;background:#C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .3s;">Make an Enquiry</a>
+      <a href="index.html#contact-section" class="btn-dk" style="display:inline-flex;align-items:center;padding:18px 56px;background:#C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .3s;">Make an enquiry</a>
     </div>
   </div>
 </section>
@@ -461,21 +512,21 @@
 <footer style="background:#3D5A72;padding:80px 0 40px;">
   <div class="cw" style="max-width:1100px;margin:0 auto;padding:0 56px;text-align:center;">
     <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.3vw,27px);font-style:italic;font-weight:300;color:#fff;line-height:1.6;max-width:840px;margin:0 auto 18px;">“Mā te rongo, ka mōhio; mā te mōhio, ka mārama; mā te mārama, ka mātau; mā te mātau, ka ora.”</p>
-    <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.68);line-height:1.7;max-width:640px;margin:0 auto 40px;">Through listening comes knowledge; through knowledge comes understanding; through understanding comes wisdom; through wisdom comes life and wellbeing.</p>
+    <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.8);line-height:1.7;max-width:640px;margin:0 auto 40px;">Through listening comes knowledge; through knowledge comes understanding; through understanding comes wisdom; through wisdom comes life and wellbeing.</p>
     <div style="width:46px;height:1px;background:rgba(255,255,255,.25);margin:0 auto 34px;"></div>
     <div style="display:flex;justify-content:center;gap:14px 30px;flex-wrap:wrap;margin-bottom:34px;">
-      <a href="about.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">About Our Kaupapa</a>
-      <a href="services.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Our Services</a>
-      <a href="ip.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">IP &amp; Use of Materials</a>
-      <a href="terms.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Terms of Use</a>
-      <a href="index.html#contact-section" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Contact Us</a>
+      <a href="about.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Our values and vision</a>
+      <a href="services.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Services</a>
+      <a href="ip.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">IP and use of materials</a>
+      <a href="terms.html" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Terms of use</a>
+      <a href="index.html#contact-section" style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.82)'">Contact us</a>
     </div>
     <p style="font-size:12px;color:rgba(255,255,255,.82);margin-bottom:8px;">© 2026 H.E.A.R.T.S. Charitable Trust. All rights reserved.</p>
-    <p style="font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.04em;margin-bottom:6px;">Registered Charity CC51224</p>
-    <p style="font-size:11px;font-style:italic;color:rgba(255,255,255,.55);">Grounded in bicultural practice, trauma-informed care, horse–human connection, and the wisdom of wairua.</p>
+    <p style="font-size:11px;color:rgba(255,255,255,.8);letter-spacing:.04em;margin-bottom:6px;">Registered Charity CC51224</p>
+    <p style="font-size:11px;font-style:italic;color:rgba(255,255,255,.8);">Grounded in bicultural practice, trauma-informed care, horse–human connection, and the wisdom of wairua.</p>
   </div>
   <div style="text-align:center;padding:22px 0 6px;border-top:1px solid rgba(255,255,255,.1);margin-top:34px;">
-    <p style="font-size:13px;color:rgba(255,255,255,.6);font-weight:300;">With gratitude to <a href="https://techwizards.co.nz/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);font-weight:400;text-decoration:underline;text-underline-offset:3px;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.75)'">Tech Wizards</a> for working alongside us and bringing our vision to life.</p>
+    <p style="font-size:13px;color:rgba(255,255,255,.8);font-weight:300;">With gratitude to <a href="https://techwizards.co.nz/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);font-weight:400;text-decoration:underline;text-underline-offset:3px;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.75)'">Tech Wizards</a> for working alongside us and bringing our vision to life.</p>
   </div>
 </footer>
 </x-dc>
@@ -522,6 +573,65 @@ function u(){var d=document.documentElement,max=d.scrollHeight-window.innerHeigh
 b.style.opacity=on?'1':'0';b.style.visibility=on?'visible':'hidden';b.style.transform=on?'translateY(0)':'translateY(12px)';}
 window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+</script>
+<script id="read-v3">
+(function(){
+/* READABILITY LAYER (read-v3): keeps the design, but makes sure text is big enough,
+   has enough contrast with its background, and that italics are used only for quotes. */
+var INK=[28,28,26], MIN=13;
+function rgb(s){var m=s&&s.match(/[\d.]+/g);return m?[+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]]:null}
+function lum(c){var a=[c[0],c[1],c[2]].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function mix(a,b,t){return [0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*t)})}
+function css(c){return 'rgb('+c[0]+','+c[1]+','+c[2]+')'}
+var BGEL=null;
+function bgOf(el){var e=el;BGEL=null;while(e&&e.nodeType===1){var cs=getComputedStyle(e);
+  if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
+  var b=rgb(cs.backgroundColor);if(b&&b[3]>.9){BGEL=e;return b}e=e.parentElement}return [255,255,255,1]}
+function ownText(el){var t='';for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3)t+=n.textContent}return t.trim()}
+function skip(el){return el.closest('svg,script,style,option,select,.hearts-wordmark,.hearts-subtitle,#tr-hero-maori,#tr-nav-lang,.n2-menu,[data-rd-skip]')}
+function run(){
+  var els=document.body.querySelectorAll('*');
+  for(var i=0;i<els.length;i++){var el=els[i];
+    var t=ownText(el); if(t.length<2||skip(el))continue;
+    var cs=getComputedStyle(el), r=el.getBoundingClientRect(); if(!r.width&&!r.height)continue;
+    var fs=parseFloat(cs.fontSize);
+    /* 1. minimum text size */
+    if(fs<MIN){ if(el.classList.contains('hearts-reg')){ if(fs<10.5)el.style.setProperty('font-size','10.5px','important'); }
+      else { el.style.setProperty('font-size',MIN+'px','important'); fs=MIN; } }
+    /* 1b. no all-caps text (the audit asked for sentence case) */
+    if(cs.textTransform==='uppercase'&&!el.closest('.hearts-subtitle,.hearts-reg'))el.style.setProperty('text-transform','none','important');
+    /* 2. italics only for quotes */
+    if(cs.fontStyle==='italic'){ var q=/^[\u201C\u201D"\u2018']/.test(t); if(!q)el.style.setProperty('font-style','normal','important'); }
+    /* 3. contrast */
+    var bg=bgOf(el); if(!bg)continue;
+    var tag=el.tagName, fgc=rgb(cs.color); if(!fgc)continue;
+    var fg=mix(bg,fgc,fgc[3]);
+    var big=fs>=24||(fs>=18.6&&+cs.fontWeight>=600), need=big?3:4.5;
+    if(ratio(fg,bg)>=need)continue;
+    var own=rgb(cs.backgroundColor);
+    if((tag==='A'||tag==='BUTTON')&&own&&own[3]>.9&&lum(fg)>.8&&lum(own)<.5){ /* light text on a coloured button: deepen the button */
+      var nb=own.slice(0,3),k=0; while(ratio(fg,nb)<4.6&&k++<20)nb=mix(nb,INK,.06);
+      el.style.setProperty('background-color',css(nb),'important'); el.setAttribute('data-rd-btn','');continue; }
+    var up=lum(fg)>lum(bg);
+    /* light text on a pale background means a photo or video sits behind it: leave it alone */
+    if(up&&lum(bg)>.55)continue;
+    var target=up?[255,255,255]:INK, n=fg, s=0;
+    while(ratio(n,bg)<need+.1&&s++<30)n=mix(n,target,.07);
+    if(up&&ratio([255,255,255],bg)<need&&BGEL&&BGEL!==document.body&&BGEL.tagName!=='HTML'){
+      /* even white is too faint on this colour band: deepen the band a little */
+      var nb=bg.slice(0,3),k=0; while(ratio([255,255,255],nb)<need+.2&&k++<20)nb=mix(nb,INK,.05);
+      BGEL.style.setProperty('background-color',css(nb),'important'); n=[255,255,255];
+    }
+    el.style.setProperty('color',css(n),'important');
+  }
+}
+var tm;function later(){clearTimeout(tm);tm=setTimeout(run,250)}
+if(document.readyState==='complete')later();else window.addEventListener('load',later);
+setTimeout(run,1200);
+new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].type==='childList'&&m[i].addedNodes.length){later();return}}}).observe(document.documentElement,{childList:true,subtree:true});
+var st=document.createElement('style');st.textContent='[data-rd-btn]:hover{filter:brightness(.88)}';document.head.appendChild(st);
+})();
 </script>
 </body>
 </html>

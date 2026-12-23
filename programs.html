@@ -645,9 +645,25 @@ function run(){
     el.style.setProperty('color',css(n),'important');
   }
 }
-var tm;function later(){clearTimeout(tm);tm=setTimeout(run,250)}
+
+/* 4. phones: wide cards keep desktop side padding and squeeze text into a strip */
+function padFix(){ if(innerWidth>600) return;
+  var els=document.body.querySelectorAll('div,article,section>div');
+  for(var i=0;i<els.length;i++){var el=els[i]; if(el.closest('#hn-nav,#hn-mm,#hero-ss,footer,.split-fig'))continue;
+    var cs=getComputedStyle(el), r=el.getBoundingClientRect();
+    if(r.width<innerWidth*0.7) continue;
+    var pl=parseFloat(cs.paddingLeft), pr=parseFloat(cs.paddingRight);
+    if(pl>=34||pr>=34){ if(!el.querySelector('p'))continue; el.style.setProperty('padding-left','22px','important'); el.style.setProperty('padding-right','22px','important');
+      for(var c=el.firstElementChild;c;c=c.nextElementSibling){var cc=getComputedStyle(c);
+        if(parseFloat(cc.marginLeft)<0){c.style.setProperty('margin-left','-22px','important')}
+        if(parseFloat(cc.marginRight)<0){c.style.setProperty('margin-right','-22px','important')}
+        if(c.style.flex&&c.style.flex.indexOf('calc')>-1){c.style.setProperty('flex','0 0 calc(100% + 44px)','important')}}
+    }
+  }}
+var tm;function later(){clearTimeout(tm);tm=setTimeout(function(){run();padFix()},250)}
 if(document.readyState==='complete')later();else window.addEventListener('load',later);
-setTimeout(run,1200);
+setTimeout(function(){run();padFix()},1200);
+addEventListener('resize',later);
 new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].type==='childList'&&m[i].addedNodes.length){later();return}}}).observe(document.documentElement,{childList:true,subtree:true});
 var st=document.createElement('style');st.textContent='[data-rd-btn]:hover{filter:brightness(.88)}';document.head.appendChild(st);
 })();

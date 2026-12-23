@@ -107,7 +107,45 @@ body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-si
 #hn-nav .n2-menu a.n2-head span{color:rgba(255,255,255,.66)!important}
 #hn-nav .n2-menu a.n2-head:hover{background:none!important;color:#F1C99B!important}
 </style>
-<style id="lang-nowrap">#tr-nav-lang{white-space:nowrap}</style>
+<style id="design-v3">
+/* ---------- Bush band: CTA / header sections ---------- */
+html body section.band-bush{position:relative;background:#1E2A1E!important;isolation:isolate;overflow:hidden}
+html body section.band-bush::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(12,22,14,.6),rgba(12,22,14,.66)),url('bush-bg.jpg?v=2') center 30%/cover no-repeat;pointer-events:none}
+html body section.band-bush h1,html body section.band-bush h2,html body section.band-bush h3{color:#fff!important;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+html body section.band-bush p,html body section.band-bush li,html body section.band-bush span:not([class*="arr"]){color:rgba(255,255,255,.9)!important}
+html body section.band-bush a:not([style*="#C4824A"]):not([style*="#c4824a"]){color:#fff!important;border-color:rgba(255,255,255,.85)!important}
+html body section.band-bush a[style*="background:transparent"]:hover{background:#fff!important;color:#1C1C1A!important}
+html body section.band-head{padding-top:190px!important;padding-bottom:110px!important}
+/* ---------- Photo split: text beside a framed photo ---------- */
+html body section.split-photo{display:grid!important;grid-template-columns:minmax(0,440px) minmax(0,660px);justify-content:center;column-gap:84px;align-items:center;background:#F4EEE6!important}
+html body section.split-photo.split-start{align-items:start}
+html body section.split-photo>*:not(.split-fig){max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+html body section.split-photo>*:not(.split-fig) *{text-align:left!important}
+html body section.split-photo>*:not(.split-fig) p,html body section.split-photo>*:not(.split-fig) h2,html body section.split-photo>*:not(.split-fig) h3{margin-left:0!important;margin-right:0!important;max-width:none!important}
+html body section.split-photo>*:not(.split-fig) [style*="display:grid"],html body section.split-photo>*:not(.split-fig) [style*="grid-template-columns"]{display:block!important}
+html body section.split-photo>*:not(.split-fig) [style*="display:grid"]>*+*,html body section.split-photo>*:not(.split-fig) [style*="grid-template-columns"]>*+*{margin-top:18px!important}
+.split-fig{position:relative;margin:0;z-index:0}
+.split-fig img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 70px rgba(28,28,26,.2);position:relative;z-index:1}
+.split-fig::before{content:"";position:absolute;left:22px;top:22px;right:-22px;bottom:-22px;border:1px solid rgba(196,130,74,.55);z-index:0}
+html body section.split-start .split-fig{position:sticky;top:130px}
+/* ---------- Lifted intro card over the page banner ---------- */
+html body section.lift-card{background:linear-gradient(#F4EEE6,#FDFAF6 70%)!important;padding-top:0!important;position:relative;z-index:2}
+html body section.lift-card>*:first-child{position:relative;margin-top:-110px!important;background:#FDFAF6;max-width:980px!important;margin-left:auto!important;margin-right:auto!important;padding:70px 80px 64px!important;box-shadow:0 26px 60px rgba(28,28,26,.14);border-top:3px solid #C4824A}
+@media(max-width:1100px){html body section.split-photo{grid-template-columns:minmax(0,1fr);row-gap:44px;padding-left:40px!important;padding-right:40px!important}
+  html body section.split-photo .split-fig{max-width:520px;position:relative!important;top:auto!important}}
+@media(max-width:768px){html body section.split-photo{padding-left:20px!important;padding-right:20px!important;row-gap:36px}
+  .split-fig::before{display:none}.split-fig img{aspect-ratio:4/3}
+  html body section.lift-card>*:first-child{margin-top:-60px!important;padding:44px 24px 40px!important;margin-left:14px!important;margin-right:14px!important}
+  html body section.band-head{padding-top:150px!important;padding-bottom:80px!important}}
+</style>
+<style id="design-v3-fix">
+html body section.lift-card{padding-top:76px!important}
+html body section.lift-card>*:first-child{margin-top:0!important}
+html body section.split-photo>*:not(.split-fig) [style*="display:flex"]:not(a):not(button),html body section.split-photo>*:not(.split-fig) [style*="display: flex"]:not(a):not(button),html body section.split-photo>*:not(.split-fig) [style*="display: grid"],html body section.split-photo>*:not(.split-fig) .tc{display:block!important}
+html body section.split-photo>*:not(.split-fig) [style*="display: flex"]>*+*,html body section.split-photo>*:not(.split-fig) .tc>*+*,html body section.split-photo>*:not(.split-fig) [style*="display: grid"]>*+*{margin-top:18px!important}
+@media(max-width:768px){html body section.lift-card{padding-top:44px!important}html body section.lift-card>*:first-child{margin-top:0!important}}
+</style>
+<style id="lang-nowrap">#tr-nav-lang{white-space:nowrap}html body #tr-nav-lang,html body #tr-nav-lang *{text-transform:uppercase!important;letter-spacing:.1em!important}</style>
 </head>
 <body>
 <x-dc>
@@ -324,6 +362,7 @@ body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-si
     </div>
   </a>
   <div class="nav2" role="navigation" aria-label="Main">
+    <a href="index.html" class="n2-a n2-home">Home</a>
     <div class="n2-dd"><button type="button" class="n2-a" aria-expanded="false" aria-haspopup="true">Our work<span class="n2-arr" aria-hidden="true"></span></button><div class="n2-menu"><a class="n2-head" href="services.html">Our work →<span>Equine-assisted support for individuals, whānau and professionals.</span></a><a href="services.html" aria-current="page">Services</a><a href="programs.html">Programmes</a><a href="research.html">Research</a><a href="gallery.html">Gallery</a></div></div>
     <div class="n2-dd"><button type="button" class="n2-a" aria-expanded="false" aria-haspopup="true">About<span class="n2-arr" aria-hidden="true"></span></button><div class="n2-menu"><a class="n2-head" href="about.html">About →<span>Our kaupapa, our team and our herd.</span></a><a href="mission.html">Our mission</a><a href="about.html">Our values and vision</a><a href="team.html">Our horses and our team</a></div></div>
     <a href="testimonials.html" class="n2-a">Testimonials</a>
@@ -359,7 +398,7 @@ body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-si
 </section>
 
 <!-- INTRO -->
-<section class="sp" style="background:#FDFAF6;padding:120px 0;text-align:center;">
+<section class="lift-card sp" style="background:#FDFAF6;padding:120px 0;text-align:center;">
   <div class="cw" style="max-width:800px;margin:0 auto;padding:0 56px;">
     <div data-reveal>
       <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Our services</p>
@@ -430,7 +469,8 @@ body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-si
 </section>
 
 <!-- WHAKARONGO -->
-<section class="sp" style="background:#FDFAF6;padding:120px 0;">
+<section class="split-photo split-start sp" style="background:#FDFAF6;padding:120px 0;">
+  <figure class="split-fig" aria-hidden="true"><img src="gallery-photos/new-13.jpg" alt="" decoding="async"/></figure>
   <div class="cw" style="max-width:760px;margin:0 auto;padding:0 56px;">
     <div data-reveal style="margin-bottom:72px;">
       <p style="font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whakarongo</p>
@@ -493,7 +533,7 @@ body p[style*="font-size:13px"]:not([style*="uppercase"]),body p[style*="font-si
 </section>
 
 <!-- CTA -->
-<section style="background:#EDE4D8;padding:120px 0;text-align:center;">
+<section class="band-bush" style="background:#EDE4D8;padding:120px 0;text-align:center;">
   <div class="cw" style="max-width:600px;margin:0 auto;padding:0 56px;">
     <div data-reveal>
       <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#9B8B7B;margin-bottom:20px;">Begin the journey</p>
@@ -589,7 +629,7 @@ function bgOf(el){var e=el;BGEL=null;while(e&&e.nodeType===1){var cs=getComputed
   if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
   var b=rgb(cs.backgroundColor);if(b&&b[3]>.9){BGEL=e;return b}e=e.parentElement}return [255,255,255,1]}
 function ownText(el){var t='';for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3)t+=n.textContent}return t.trim()}
-function skip(el){return el.closest('svg,script,style,option,select,.hearts-wordmark,.hearts-subtitle,#tr-hero-maori,#hn-nav,#hn-mm,.n2-menu,[data-rd-skip]')}
+function skip(el){return el.closest('svg,script,style,option,select,.hearts-wordmark,.hearts-subtitle,#tr-hero-maori,#hero-ss,#hn-nav,#hn-mm,.n2-menu,[data-rd-skip]')}
 function run(){
   var els=document.body.querySelectorAll('*');
   for(var i=0;i<els.length;i++){var el=els[i];

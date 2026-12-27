@@ -1,0 +1,15 @@
+H.E.A.R.T.S. website - moving the photos off Squarespace
+
+1. Open Terminal and run:
+   bash ~/Downloads/Heartsv12-photo-move/download-photos.sh
+   (If you unzipped somewhere else, drag download-photos.sh into Terminal after typing "bash ".)
+   It should end with: Downloaded 82 photos, 0 failed.
+
+2. On GitHub, open the Heartsv12 repository and choose Add file > Upload files.
+   Drag in everything from this folder EXCEPT download-photos.sh and this note:
+   - all the .html pages
+   - photos.js
+   - the whole "photos" folder
+   Then click Commit changes.
+
+After that, the site no longer needs Squarespace for any photo.
